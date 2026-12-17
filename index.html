@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rathian Archives | Flesh and Blood B&R and Living Legend Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>RATHIAN ARCHIVES</h1>
+            <p>Complete Flesh and Blood Banned, Restricted & Living Legend History (2021 – 2026)</p>
+        </div>
+        <nav class="tab-bar">
+            <button class="tab-btn active" data-tab="bnr">Banned &amp; Restricted Cards</button>
+            <button class="tab-btn" data-tab="ll">Living Legend Heroes</button>
+            <button class="tab-btn" data-tab="active">Active CC Leaderboard</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- TAB 1: BANNED & RESTRICTED CARDS -->
+        <div id="bnrView">
+            <section class="controls">
+                <input type="text" id="searchInput" placeholder="Search card name or developer notes...">
+
+                <select id="formatFilter">
+                    <option value="ALL">All Formats</option>
+                    <option value="Classic Constructed">Classic Constructed</option>
+                    <option value="Blitz">Blitz</option>
+                    <option value="Living Legend">Living Legend</option>
+                    <option value="Silver Age">Silver Age</option>
+                    <option value="Commoner">Commoner</option>
+                    <option value="Ultimate Pit Fight">Ultimate Pit Fight</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="ALL">All Actions</option>
+                    <option value="Banned">Banned</option>
+                    <option value="Unbanned">Unbanned / Legal</option>
+                    <option value="Restricted">Restricted (1-of)</option>
+                    <option value="Unrestricted">Unrestricted</option>
+                    <option value="Suspended">Suspended</option>
+                </select>
+            </section>
+
+            <section class="date-controls">
+                <div class="date-group">
+                    <label for="dateMode">Date Filter Mode:</label>
+                    <select id="dateMode">
+                        <option value="ALL">All Dates</option>
+                        <option value="EXACT">Exact Date Only</option>
+                        <option value="ON_OR_BEFORE">On or Before Date (Historical Snapshot)</option>
+                        <option value="RANGE">Between Two Dates</option>
+                    </select>
+                </div>
+
+                <div class="date-group" id="singleDateWrapper" style="display:none;">
+                    <label for="targetDate">Select Date:</label>
+                    <input type="date" id="targetDate">
+                </div>
+
+                <div class="date-group" id="rangeDateWrapper" style="display:none;">
+                    <label for="startDate">From:</label>
+                    <input type="date" id="startDate">
+                    <label for="endDate">To:</label>
+                    <input type="date" id="endDate">
+                </div>
+
+                <div class="date-group">
+                    <label for="announcementPreset">Or Jump to LSS Update:</label>
+                    <select id="announcementPreset">
+                        <option value="">-- Select Official Effective Date --</option>
+                    </select>
+                </div>
+
+                <button id="resetFiltersBtn" class="btn-secondary">Reset Filters</button>
+            </section>
+
+            <section class="stats-bar" id="statsBar"></section>
+            <section id="announcementsFeed" class="feed-grid"></section>
+        </div>
+
+        <!-- TAB 2: LIVING LEGEND HEROES (ASCENDED) -->
+        <div id="llView" class="hidden">
+            <section class="controls">
+                <input type="text" id="llSearchInput" placeholder="Search hero name, signature weapon, or class...">
+
+                <select id="llFormatFilter">
+                    <option value="ALL">All Formats (CC &amp; Blitz)</option>
+                    <option value="Classic Constructed">Classic Constructed (1,000+ pts)</option>
+                    <option value="Blitz">Blitz Archive (Retired Jan 1, 2026)</option>
+                </select>
+
+                <select id="llSortOrder">
+                    <option value="NEWEST">Sort: Most Recent Ascension</option>
+                    <option value="OLDEST">Sort: Earliest Ascension</option>
+                    <option value="POINTS">Sort: Highest LL Points</option>
+                </select>
+            </section>
+
+            <section class="date-controls">
+                <div class="date-group">
+                    <label for="llAsOfDate">Ascended On or Before Date:</label>
+                    <input type="date" id="llAsOfDate">
+                </div>
+                <button id="llResetBtn" class="btn-secondary">Reset Hero Filters</button>
+            </section>
+
+            <section class="stats-bar" id="llStatsBar"></section>
+            <section id="llFeed" class="feed-grid"></section>
+        </div>
+
+        <!-- TAB 3: ACTIVE CC LIVING LEGEND LEADERBOARD -->
+        <div id="activeView" class="hidden">
+            <section class="controls">
+                <input type="text" id="activeSearchInput" placeholder="Search active CC hero, signature weapon, or class...">
+
+                <select id="activeTierFilter">
+                    <option value="ALL">All Point Standings</option>
+                    <option value="DANGER">Danger Zone (750+ pts)</option>
+                    <option value="CONTENDER">Contenders (400 – 749 pts)</option>
+                    <option value="CLIMBING">Early Climb (1 – 399 pts)</option>
+                    <option value="NEW">New Releases (0 pts)</option>
+                </select>
+
+                <select id="activeMultiplierFilter">
+                    <option value="ALL">All Point Multipliers</option>
+                    <option value="1.5x">1.5x Multiplier (Legal 2+ Years)</option>
+                    <option value="1.0x">1.0x Multiplier (Legal 1–2 Years)</option>
+                    <option value="0.75x">0.75x Multiplier (Under 1 Year)</option>
+                </select>
+
+                <select id="activeSortOrder">
+                    <option value="POINTS_DESC">Sort: Highest Points (Closest to LL)</option>
+                    <option value="POINTS_ASC">Sort: Lowest Points</option>
+                    <option value="NAME">Sort: Alphabetical (A–Z)</option>
+                </select>
+
+                <button id="activeResetBtn" class="btn-secondary">Reset</button>
+            </section>
+
+            <section class="stats-bar" id="activeStatsBar"></section>
+            <section id="activeFeed" class="feed-grid"></section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
