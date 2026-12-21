@@ -1,0 +1,34 @@
+Hero	Multiplier	IAR Season	Living Legend Points
+Dorinthea Ironsong	1.5	75	833
+Katsu, the Wanderer	1.5	35	818
+Bravo, Showstopper	1.5		775
+Ser Boltyn, Breaker of Dawn	1.5	256	673
+Gravy Bones, Shipwrecked Looter	1.0	75	659
+Levia, Shadowborn Abomination	1.5	329	543
+Jarl Vetreiði	1.5	199	467
+Rhinar, Reckless Rampage	1.5	56	417
+Uzuri, Switchblade	1.5	6	411
+Fang, Dracai of Blades	1.0	226	378
+Vynnset, Iron Maiden	1.5	13	309
+Arakni, Huntsman	1.5	28	302
+Teklovossen, Esteemed Magnate	1.5	133	257
+Ira, Scarlet Revenger	1.5	102	232
+Arakni, 5L!p3d 7hRu 7h3 cR4X	1.0	13	206
+Riptide, Lurker of the Deep	1.5	13	111
+Maxx ‘The Hype’ Nitro	1.5		84
+Betsy, Skin in the Game	1.5	48	54
+Puffin, Hightail	1.0	9	51
+Pleiades, Superstar	1.0		49
+Marlynn, Treasure Hunter	1.0	22	43
+Valda, Seismic Impact	1.0	9	36
+Oscilio, Forked Continuum	0.75	35	35
+Kayo, Underhanded Cheat	1.0	4	33
+Zyggy Starlight	0.75	17	29
+Olympia, Prized Fighter	1.5	20	27
+Aurora, Legacy of Tempest	0.75	20	20
+Dr. Mortimer, Blight of the Pits	0.75	15	15
+Hala, Bladesaint of the Vow	0.75	6	11
+Viserai, the Forsaken	0.75	10	10
+Tuffnut, Bumbling Hulkster	1.0	4	9
+Lyath Goldmane, Vile Savant	1.0		2
+Malice, Domina of the Dead	0.75		0
