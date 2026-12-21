@@ -223,100 +223,46 @@ const historicalAnnouncements = [
 ];
 
 // ============================================================================
-// 2. LIVING LEGEND DATA STORE (POPULATED FROM ./data/living-legend-heroes.json)
+// 2. LIVING LEGEND DATA STORE (SINGLE SOURCE OF TRUTH: ./data/living-legend-heroes.json)
 // ============================================================================
 const HERO_DATA_URL = "./data/living-legend-heroes.json";
-
-const fallbackHeroData = {
-    lastUpdated: "2026-12-16",
-    ascendedHeroes: [
-        // --- CLASSIC CONSTRUCTED LIVING LEGENDS (27 ASCENDED) ---
-        { hero: "Bravo, Star of the Show", format: "Classic Constructed", heroClass: "Elemental Guardian", weapon: "None (Paired with Anothos / Titan's Fist)", points: 1582, debutDate: "2022-02-04", debutSet: "Everfest", ascensionDate: "2022-06-24", notes: "First hero in Flesh and Blood history to attain Living Legend status, dominating Pro Tour: New Jersey and Spring 2022 events." },
-        { hero: "Chane, Bound by Shadow", format: "Classic Constructed", heroClass: "Shadow Runeblade", weapon: "Galaxxi Black", points: 1102, debutDate: "2021-05-07", debutSet: "Monarch", ascensionDate: "2022-06-24", notes: "Ascended alongside Bravo, Star of the Show after Pro Quest Season 2, unlocking Seeds of Agony in CC." },
-        { hero: "Prism, Sculptor of Arc Light", format: "Classic Constructed", heroClass: "Light Illusionist", weapon: "Luminaris", points: 1098, debutDate: "2021-05-07", debutSet: "Monarch", ascensionDate: "2022-08-30", notes: "Third hero to ascend in Classic Constructed, retiring the original Luminaris." },
-        { hero: "Oldhim, Grandfather of Eternity", format: "Classic Constructed", heroClass: "Elemental Guardian", weapon: "Winter's Wail", points: 1186, debutDate: "2021-09-24", debutSet: "Tales of Aria", ascensionDate: "2023-07-07", notes: "Ascended after defining defensive fatigue and disruption across 2022–2023." },
-        { hero: "Briar, Warden of Thorns", format: "Classic Constructed", heroClass: "Elemental Runeblade", weapon: "Rosetta Thorn", points: 1158, debutDate: "2021-09-24", debutSet: "Tales of Aria", ascensionDate: "2023-09-19", notes: "Crossed 1,000 points following 2023 Nationals season, retiring Rosetta Thorn from Classic Constructed." },
-        { hero: "Lexi, Livewire", format: "Classic Constructed", heroClass: "Elemental Ranger", weapon: "Voltaire, Strike Twice", points: 1036, debutDate: "2021-09-24", debutSet: "Tales of Aria", ascensionDate: "2023-11-06", notes: "Completed the Tales of Aria trio's ascension following Outsiders and World Championship: Barcelona." },
-        { hero: "Iyslander, Stormbind", format: "Classic Constructed", heroClass: "Elemental Wizard", weapon: "Kraken's Aethervein", points: 1012, debutDate: "2022-06-24", debutSet: "Uprising", ascensionDate: "2023-12-01", notes: "Ascended after dominant instant-speed Ice disruption runs across 2023." },
-        { hero: "Dromai, Ash Artist", format: "Classic Constructed", heroClass: "Draconic Illusionist", weapon: "Storm of Sandikai", points: 1096, debutDate: "2022-06-24", debutSet: "Uprising", ascensionDate: "2024-04-19", notes: "Retired her dragon army and Storm of Sandikai following Pro Tour: Los Angeles and Pro Quest season." },
-        { hero: "Viserai, Rune Blood", format: "Classic Constructed", heroClass: "Runeblade", weapon: "Nebula Blade", points: 1051, debutDate: "2020-03-27", debutSet: "Arcane Rising", ascensionDate: "2025-02-28", notes: "Flesh and Blood's original Runeblade ascended nearly five years after his debut in Arcane Rising." },
-        { hero: "Zen, Tamer of Purpose", format: "Classic Constructed", heroClass: "Mystic Ninja", weapon: "Tiger Taming Khakkara", points: 1000, debutDate: "2024-05-31", debutSet: "Part the Mistveil", ascensionDate: "2025-04-25", notes: "Hit exactly 1,000 points during Pro Quest: Singapore after defining the 2024–2025 Mystic era." },
-        { hero: "Enigma, Ledger of Ancestry", format: "Classic Constructed", heroClass: "Mystic Illusionist", weapon: "Cosmo, Scroll of Ancestral Tapestry", points: 1046, debutDate: "2024-05-31", debutSet: "Part the Mistveil", ascensionDate: "2025-04-25", notes: "Ascended on the same day as Zen during Pro Quest: Singapore." },
-        { hero: "Aurora, Shooting Star", format: "Classic Constructed", heroClass: "Elemental Runeblade", weapon: "Star Fall", points: 1051, debutDate: "2024-09-20", debutSet: "Rosetta", ascensionDate: "2025-05-09", notes: "Surged to Living Legend in under eight months following Rosetta's release." },
-        { hero: "Nuu, Alluring Desire", format: "Classic Constructed", heroClass: "Mystic Assassin", weapon: "Beckoning Mistblade", points: 1004, debutDate: "2024-05-31", debutSet: "Part the Mistveil", ascensionDate: "2025-06-20", notes: "Completed the Part the Mistveil trio's ascension into Living Legend." },
-        { hero: "Dash, Inventor Extraordinaire", format: "Classic Constructed", heroClass: "Mechanologist", weapon: "Teklo Plasma Pistol", points: 1014, debutDate: "2020-03-27", debutSet: "Arcane Rising", ascensionDate: "2025-07-11", notes: "Original Arcane Rising Mechanologist crossed 1,000 points over five years after debut." },
-        { hero: "Azalea, Ace in the Hole", format: "Classic Constructed", heroClass: "Ranger", weapon: "Death Dealer", points: 1036, debutDate: "2020-03-27", debutSet: "Arcane Rising", ascensionDate: "2025-07-18", notes: "Original Arcane Rising Ranger ascended following Pro Tour: Singapore." },
-        { hero: "Kano, Dracai of Aether", format: "Classic Constructed", heroClass: "Wizard", weapon: "Crucible of Aetherweave", points: 1028, debutDate: "2020-03-27", debutSet: "Arcane Rising", ascensionDate: "2025-12-19", notes: "Completed the ascension of all four original Arcane Rising heroes after Battle Hardened: Vienna." },
-        { hero: "Florian, Rotwood Harbinger", format: "Classic Constructed", heroClass: "Elemental Runeblade", weapon: "Rotwood Reaper", points: 1029, debutDate: "2024-09-20", debutSet: "Rosetta", ascensionDate: "2026-01-23", notes: "Earth Runeblade from Rosetta ascended in January 2026." },
-        { hero: "Kayo, Armed and Dangerous", format: "Classic Constructed", heroClass: "Brute", weapon: "Mandible Claw", points: 1014, debutDate: "2024-02-02", debutSet: "Heavy Hitters", ascensionDate: "2026-03-13", notes: "Heavy Hitters Brute champion crossed 1,000 points in March 2026." },
-        { hero: "Verdance, Thorn of the Rose", format: "Classic Constructed", heroClass: "Elemental Wizard", weapon: "Staff of Verdant Shoots", points: 1019, debutDate: "2024-09-20", debutSet: "Rosetta", ascensionDate: "2026-03-20", notes: "Earth Wizard from Rosetta ascended one week after Kayo." },
-        { hero: "Prism, Awakener of Sol", format: "Classic Constructed", heroClass: "Light Illusionist", weapon: "Luminaris, Angel's Glow / Celestial Fury", points: 1010, debutDate: "2023-07-14", debutSet: "Dusk till Dawn", ascensionDate: "2026-07-03", notes: "Second incarnation of Prism ascended during 2026 National Championships." },
-        { hero: "Victor Goldmane, High and Mighty", format: "Classic Constructed", heroClass: "Guardian", weapon: "Miller's Grindstone", points: 1033, debutDate: "2024-02-02", debutSet: "Heavy Hitters", ascensionDate: "2026-07-10", notes: "Heavy Hitters Clash Guardian ascended in July 2026." },
-        { hero: "Dash I/O", format: "Classic Constructed", heroClass: "Mechanologist", weapon: "Symbiosis Shot", points: 1018, debutDate: "2023-10-06", debutSet: "Bright Lights", ascensionDate: "2026-10-16", notes: "Ascended following Week 3 of Pro Quest: London." },
-        { hero: "Kassai of the Golden Sand", format: "Classic Constructed", heroClass: "Warrior", weapon: "Cintari Saber", points: 1048, debutDate: "2024-02-02", debutSet: "Heavy Hitters", ascensionDate: "2026-10-16", notes: "Ascended alongside Dash I/O and Oscilio after Week 3 of Pro Quest: London." },
-        { hero: "Oscilio, Constella Intelligence", format: "Classic Constructed", heroClass: "Elemental Wizard", weapon: "Volzar, the Lightning Rod", points: 1013, debutDate: "2024-09-20", debutSet: "Rosetta", ascensionDate: "2026-10-16", notes: "Completed the ascension of all four Rosetta heroes during Pro Quest: London Week 3." },
-        { hero: "Arakni, Marionette", format: "Classic Constructed", heroClass: "Assassin", weapon: "Hunter's Klaive", points: 1015, debutDate: "2025-01-31", debutSet: "The Hunted", ascensionDate: "2026-10-23", notes: "Ascended alongside Fai after Week 4 of Pro Quest: London." },
-        { hero: "Fai, Rising Rebellion", format: "Classic Constructed", heroClass: "Draconic Ninja", weapon: "Searing Emberblade", points: 1022, debutDate: "2022-06-24", debutSet: "Uprising", ascensionDate: "2026-10-23", notes: "Completed the Uprising trio's ascension after more than four years in Classic Constructed." },
-        { hero: "Cindra, Dracai of Retribution", format: "Classic Constructed", heroClass: "Draconic Ninja", weapon: "Kunai of Retribution", points: 1085, debutDate: "2025-01-31", debutSet: "The Hunted", ascensionDate: "2026-10-30", notes: "Ascended following Week 5 of Pro Quest: London and Calling: Mexico City." },
-
-        // --- BLITZ LIVING LEGENDS (ARCHIVED JAN 1, 2026) ---
-        { hero: "Viserai", format: "Blitz", heroClass: "Runeblade", weapon: "Nebula Blade", points: 1018, debutDate: "2020-03-27", debutSet: "Arcane Rising", ascensionDate: "2022-05-02", notes: "First young hero to reach Living Legend status in Blitz Constructed." },
-        { hero: "Oldhim", format: "Blitz", heroClass: "Elemental Guardian", weapon: "Winter's Wail", points: 1044, debutDate: "2021-09-24", debutSet: "Tales of Aria", ascensionDate: "2023-05-04", notes: "Ascended in Blitz alongside young Iyslander in May 2023." },
-        { hero: "Iyslander", format: "Blitz", heroClass: "Elemental Wizard", weapon: "Kraken's Aethervein", points: 1128, debutDate: "2022-02-04", debutSet: "Everfest", ascensionDate: "2023-05-04", notes: "Ascended alongside young Oldhim, unbanning Hypothermia and Aether Icevein in Blitz." },
-        { hero: "Chane", format: "Blitz", heroClass: "Shadow Runeblade", weapon: "Galaxxi Black", points: 1008, debutDate: "2021-05-07", debutSet: "Monarch", ascensionDate: "2023-11-24", notes: "Ascended during Skirmish Season 8 in November 2023." },
-        { hero: "Kano", format: "Blitz", heroClass: "Wizard", weapon: "Crucible of Aetherweave", points: 1070, debutDate: "2020-03-27", debutSet: "Arcane Rising", ascensionDate: "2023-12-01", notes: "Ascended on the same day as Kassai, Cintari Sellsword." },
-        { hero: "Kassai, Cintari Sellsword", format: "Blitz", heroClass: "Warrior", weapon: "Cintari Saber", points: 1170, debutDate: "2021-10-29", debutSet: "Crucible of War", ascensionDate: "2023-12-01", notes: "Ascended during Skirmish Season 8 at 1,170 points." },
-        { hero: "Ira, Crimson Haze", format: "Blitz", heroClass: "Ninja", weapon: "Edge of Autumn", points: 1178, debutDate: "2019-08-31", debutSet: "Ira Welcome Deck", ascensionDate: "2023-12-08", notes: "Flesh and Blood's original Welcome Deck hero ascended during Skirmish Season 8." },
-        { hero: "Briar", format: "Blitz", heroClass: "Elemental Runeblade", weapon: "Rosetta Thorn", points: 1046, debutDate: "2021-09-24", debutSet: "Tales of Aria", ascensionDate: "2024-09-06", notes: "Ascended in Blitz in September 2024." },
-        { hero: "Dash", format: "Blitz", heroClass: "Mechanologist", weapon: "Teklo Plasma Pistol", points: 1048, debutDate: "2020-03-27", debutSet: "Arcane Rising", ascensionDate: "2024-09-06", notes: "Ascended alongside young Briar in September 2024." },
-        { hero: "Rhinar", format: "Blitz", heroClass: "Brute", weapon: "Romping Club", points: 1126, debutDate: "2019-10-11", debutSet: "Welcome to Rathe", ascensionDate: "2024-09-13", notes: "First Welcome to Rathe young hero to attain Living Legend in Blitz." },
-        { hero: "Victor Goldmane", format: "Blitz", heroClass: "Guardian", weapon: "Miller's Grindstone", points: 1005, debutDate: "2024-02-02", debutSet: "Heavy Hitters", ascensionDate: "2024-12-13", notes: "Ascended in Blitz in December 2024." },
-        { hero: "Blaze, Firemind", format: "Blitz", heroClass: "Wizard", weapon: "Crucible of Aetherweave", points: 1016, debutDate: "2024-04-01", debutSet: "Convention Promo", ascensionDate: "2025-11-21", notes: "Final hero to cross 1,000 points in Blitz before LSS retired the Blitz LL leaderboard on Jan 1, 2026." }
-    ],
-    activeClassicConstructed: [
-        { id: "dorinthea", hero: "Dorinthea Ironsong", heroClass: "Warrior", weapon: "Dawnblade", points: 833, multiplier: "1.5x", debutSet: "Welcome to Rathe (Oct 2019)", recentHighlight: "2nd Calling: Sydney 2026, 3rd Calling: Shenzhen 2026" },
-        { id: "katsu", hero: "Katsu, the Wanderer", heroClass: "Ninja", weapon: "Harmonized Kodachi", points: 803, multiplier: "1.5x", debutSet: "Welcome to Rathe (Oct 2019)", recentHighlight: "1st National Championship 2026 - Australia" },
-        { id: "bravo", hero: "Bravo, Showstopper", heroClass: "Guardian", weapon: "Anothos", points: 775, multiplier: "1.5x", debutSet: "Welcome to Rathe (Oct 2019)", recentHighlight: "Original Welcome to Rathe Guardian contender" },
-        { id: "boltyn", hero: "Ser Boltyn, Breaker of Dawn", heroClass: "Light Warrior", weapon: "Raydn, Duskbane", points: 658, multiplier: "1.5x", debutSet: "Monarch (May 2021)", recentHighlight: "Top 8 Calling: Shenzhen & Sydney 2026" },
-        { id: "gravy", hero: "Gravy Bones, Shipwrecked Looter", heroClass: "Pirate Necromancer", weapon: "Compass of Sunken Depths", points: 649, multiplier: "1.0x", debutSet: "High Seas (Jun 2025)", recentHighlight: "Top 8 World Championship & Calling: Paris 2026" },
-        { id: "jarl", hero: "Jarl Vetreiði", heroClass: "Elemental Guardian", weapon: "Summit, the Unforgiving", points: 452, multiplier: "1.5x", debutSet: "Armory Deck Origins (Nov 2024)", recentHighlight: "2nd Calling: Paris 2026, 3rd Calling: Sydney 2026" },
-        { id: "levia", hero: "Levia, Shadowborn Abomination", heroClass: "Shadow Brute", weapon: "Hexagore, the Death Hydra", points: 444, multiplier: "1.5x", debutSet: "Monarch (May 2021)", recentHighlight: "Consistent Shadow Brute contender" },
-        { id: "rhinar", hero: "Rhinar, Reckless Rampage", heroClass: "Brute", weapon: "Romping Club", points: 432, multiplier: "1.5x", debutSet: "Welcome to Rathe (Oct 2019)", recentHighlight: "Last remaining original Welcome to Rathe Brute" },
-        { id: "uzuri", hero: "Uzuri, Switchblade", heroClass: "Assassin", weapon: "Spider's Bite / Nerve Scalpel", points: 411, multiplier: "1.5x", debutSet: "Outsiders (Mar 2023)", recentHighlight: "Outsiders stealth Assassin specialist" },
-        { id: "fang", hero: "Fang, Dracai of Blades", heroClass: "Draconic Warrior", weapon: "Obsidian Fire Vein", points: 378, multiplier: "1.0x", debutSet: "The Hunted (Jan 2025)", recentHighlight: "Draconic fealty Warrior from The Hunted" },
-        { id: "vynnset", hero: "Vynnset, Iron Maiden", heroClass: "Shadow Runeblade", weapon: "Flail of Agony", points: 309, multiplier: "1.5x", debutSet: "Dusk till Dawn (Jul 2023)", recentHighlight: "Only remaining active Shadow Runeblade in CC" },
-        { id: "arakni_huntsman", hero: "Arakni, Huntsman", heroClass: "Assassin", weapon: "Spider's Bite", points: 266, multiplier: "1.5x", debutSet: "Dynasty (Nov 2022)", recentHighlight: "Original Contract Assassin" },
-        { id: "teklovossen", hero: "Teklovossen, Esteemed Magnate", heroClass: "Mechanologist", weapon: "Teklo Leveler", points: 248, multiplier: "1.5x", debutSet: "Bright Lights (Oct 2023)", recentHighlight: "Evo singularity Mechanologist" },
-        { id: "ira", hero: "Ira, Scarlet Revenger", heroClass: "Ninja", weapon: "Edge of Autumn", points: 232, multiplier: "1.5x", debutSet: "5th Anniversary Promo (Nov 2024)", recentHighlight: "Adult incarnation of Ira" },
-        { id: "arakni_slipped", hero: "Arakni, 5L!p3d 7hRu 7h3 cR4X", heroClass: "Chaos Assassin", weapon: "Hunter's Klaive", points: 206, multiplier: "1.0x", debutSet: "The Hunted (Jan 2025)", recentHighlight: "Chaos Assassin identity-shifting hero" },
-        { id: "riptide", hero: "Riptide, Lurker of the Deep", heroClass: "Ranger", weapon: "Barbed Castaway", points: 141, multiplier: "1.5x", debutSet: "Outsiders (Mar 2023)", recentHighlight: "Trap-focused Ranger from Outsiders" },
-        { id: "maxx", hero: "Maxx 'The Hype' Nitro", heroClass: "Mechanologist", weapon: "Banksy", points: 84, multiplier: "1.5x", debutSet: "Bright Lights (Oct 2023)", recentHighlight: "Hyper Driver Mechanologist" },
-        { id: "betsy", hero: "Betsy, Skin in the Game", heroClass: "Guardian", weapon: "Pile Driver", points: 54, multiplier: "1.5x", debutSet: "Heavy Hitters (Feb 2024)", recentHighlight: "Wager-focused Guardian from Heavy Hitters" },
-        { id: "puffin", hero: "Puffin, Hightail", heroClass: "Pirate Mechanologist", weapon: "Spitfire", points: 51, multiplier: "1.0x", debutSet: "High Seas (Jun 2025)", recentHighlight: "Cog and sky-pirate Mechanologist" },
-        { id: "pleiades", hero: "Pleiades, Superstar", heroClass: "Revered Guardian", weapon: "Moment Maker", points: 49, multiplier: "1.0x", debutSet: "Super Slam (Sep 2025)", recentHighlight: "Suspense-aura Guardian from Super Slam" },
-        { id: "marlynn", hero: "Marlynn, Treasure Hunter", heroClass: "Pirate Ranger", weapon: "Hammerhead, Harpoon Cannon", points: 46, multiplier: "1.0x", debutSet: "High Seas (Jun 2025)", recentHighlight: "Harpoon and Gold Ranger from High Seas" },
-        { id: "valda", hero: "Valda, Seismic Impact", heroClass: "Guardian", weapon: "High Riser", points: 42, multiplier: "1.0x", debutSet: "Mastery Pack Guardian (Aug 2025)", recentHighlight: "Seismic Surge Guardian" },
-        { id: "oscilio_forked", hero: "Oscilio, Forked Continuum", heroClass: "Elemental Wizard", weapon: "Volzar, Meteor Storm", points: 35, multiplier: "0.75x", debutSet: "2026 Release", recentHighlight: "Alternate Lightning Wizard incarnation" },
-        { id: "kayo_cheat", hero: "Kayo, Underhanded Cheat", heroClass: "Reviled Brute", weapon: "Savage Claw", points: 33, multiplier: "1.0x", debutSet: "Super Slam (Sep 2025)", recentHighlight: "Reviled Brute from Super Slam" },
-        { id: "zyggy", hero: "Zyggy Starlight", heroClass: "Elemental Illusionist", weapon: "Aphrodias", points: 29, multiplier: "0.75x", debutSet: "2026 Release", recentHighlight: "Lightning Illusionist" },
-        { id: "olympia", hero: "Olympia, Prized Fighter", heroClass: "Warrior", weapon: "Golden Grail", points: 24, multiplier: "1.5x", debutSet: "Heavy Hitters (Feb 2024)", recentHighlight: "Gold-wager Warrior from Heavy Hitters" },
-        { id: "aurora_legacy", hero: "Aurora, Legacy of Tempest", heroClass: "Elemental Runeblade", weapon: "Scorpio, Comet Tail", points: 18, multiplier: "0.75x", debutSet: "2026 Release", recentHighlight: "Alternate Lightning Runeblade incarnation" },
-        { id: "mortimer", hero: "Dr. Mortimer, Blight of the Pits", heroClass: "Alchemist / Necromancer", weapon: "Humour Plunge", points: 14, multiplier: "0.75x", debutSet: "2026 Release", recentHighlight: "2026 newcomer" },
-        { id: "hala", hero: "Hala, Bladesaint of the Vow", heroClass: "Warrior", weapon: "Zenith Blade", points: 12, multiplier: "0.75x", debutSet: "2026 Release", recentHighlight: "2026 Warrior release" },
-        { id: "viserai_forsaken", hero: "Viserai, the Forsaken", heroClass: "Runeblade", weapon: "Seven Sin Nebula", points: 10, multiplier: "0.75x", debutSet: "2026 Release", recentHighlight: "Alternate Runeblade incarnation" },
-        { id: "tuffnut", hero: "Tuffnut, Bumbling Hulkster", heroClass: "Revered Brute", weapon: "Rok", points: 8, multiplier: "1.0x", debutSet: "Super Slam (Sep 2025)", recentHighlight: "Revered Brute from Super Slam" },
-        { id: "lyath", hero: "Lyath Goldmane, Vile Savant", heroClass: "Reviled Guardian", weapon: "Lionclaw Maul", points: 6, multiplier: "1.0x", debutSet: "Super Slam (Sep 2025)", recentHighlight: "Reviled Guardian from Super Slam" },
-        { id: "malice", hero: "Malice, Domina of the Dead", heroClass: "Shadow Necromancer", weapon: "Vox Necropolis", points: 4, multiplier: "0.75x", debutSet: "2026 Release", recentHighlight: "Shadow Necromancer" }
-    ]
-};
 
 let livingLegendHeroes = [];
 let activeClassicConstructedHeroes = [];
 let heroDataLastUpdated = "";
 let heroDataSourceStatus = "Loading...";
-
-// Stores interactive simulator state per hero ID
+let heroDataError = "";
 const simState = {};
+
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function renderHeroDataError(container, title, detail) {
+    if (!container) return;
+    container.innerHTML = `
+        <article class="entry-card error-card" style="grid-column: 1 / -1;">
+            <div>
+                <div class="entry-header">
+                    <div class="card-title">${escapeHtml(title)}</div>
+                    <span class="badge badge-Banned">Load Error</span>
+                </div>
+                <p class="notes">
+                    Could not load <code>./data/living-legend-heroes.json</code> (${escapeHtml(detail)}).
+                    Confirm the file exists, has valid JSON, and is served over HTTP/HTTPS (or GitHub Pages) rather than <code>file://</code>.
+                </p>
+            </div>
+            <div class="expand-hint">
+                <span>Status: ${escapeHtml(heroDataSourceStatus)}</span>
+                <button type="button" class="btn-secondary" onclick="loadLivingLegendData()">Retry Load</button>
+            </div>
+        </article>
+    `;
+}
 
 // ============================================================================
 // 3. TAB SWITCHING LOGIC
@@ -513,7 +459,7 @@ function renderFeed() {
         const stats = getCardHistoryStats(item.card, item.format);
         const timelineHtml = stats.timeline.map(ev => `
             <li class="timeline-item">
-                <span class="timeline-date">${ev.date}</span> — 
+                <span class="timeline-date">${ev.date}</span> —
                 <span class="timeline-status">${ev.status}</span>
                 ${ev.card !== item.card ? `<span style="color: var(--text-muted);">(${ev.card})</span>` : ''}
             </li>
@@ -577,6 +523,18 @@ function renderLLFeed() {
     const sortBy = llSortOrder.value;
     const asOf = llAsOfDate.value;
 
+    const ccCount = livingLegendHeroes.filter(h => h.format === 'Classic Constructed').length;
+    const blitzCount = livingLegendHeroes.filter(h => h.format === 'Blitz').length;
+
+    if (heroDataError) {
+        llStatsBar.innerHTML = `
+            <span>Living Legend data unavailable</span>
+            <span>Data: <strong>${escapeHtml(heroDataLastUpdated || 'Unavailable')}</strong> (${escapeHtml(heroDataSourceStatus)})</span>
+        `;
+        renderHeroDataError(llFeed, "Unable to Load Living Legend Standings", heroDataError);
+        return;
+    }
+
     const filtered = livingLegendHeroes.filter(h => {
         const matchesSearch =
             h.hero.toLowerCase().includes(query) ||
@@ -596,12 +554,9 @@ function renderLLFeed() {
         filtered.sort((a, b) => b.points - a.points);
     }
 
-    const ccCount = livingLegendHeroes.filter(h => h.format === 'Classic Constructed').length;
-    const blitzCount = livingLegendHeroes.filter(h => h.format === 'Blitz').length;
-
     llStatsBar.innerHTML = `
         <span>Showing <strong>${filtered.length}</strong> Living Legend heroes${asOf ? ` ascended on or before <strong>${asOf}</strong>` : ''} (Click any hero for career details)</span>
-        <span>CC: <strong>${ccCount}</strong> &bull; Blitz: <strong>${blitzCount}</strong> &bull; Data: <strong>${heroDataLastUpdated || 'N/A'}</strong> (${heroDataSourceStatus})</span>
+        <span>CC: <strong>${ccCount}</strong> &bull; Blitz: <strong>${blitzCount}</strong> &bull; Data: <strong>${escapeHtml(heroDataLastUpdated || 'N/A')}</strong> (${escapeHtml(heroDataSourceStatus)})</span>
     `;
 
     if (filtered.length === 0) {
@@ -620,12 +575,12 @@ function renderLLFeed() {
             <article class="entry-card" onclick="toggleCardExpand(this)">
                 <div>
                     <div class="entry-header">
-                        <div class="card-title">${h.hero}</div>
+                        <div class="card-title">${escapeHtml(h.hero)}</div>
                         <span class="badge ${badgeClass}">${badgeLabel}</span>
                     </div>
-                    <div class="meta-row">${h.heroClass} &bull; Ascended: ${h.ascensionDate}</div>
-                    <div class="weapon-tag"><span>Signature Weapon:</span> ${h.weapon}</div>
-                    <p class="notes">${h.notes}</p>
+                    <div class="meta-row">${escapeHtml(h.heroClass)} &bull; Ascended: ${escapeHtml(h.ascensionDate)}</div>
+                    <div class="weapon-tag"><span>Signature Weapon:</span> ${escapeHtml(h.weapon)}</div>
+                    <p class="notes">${escapeHtml(h.notes)}</p>
                 </div>
 
                 <div class="expand-hint">
@@ -637,11 +592,11 @@ function renderLLFeed() {
                     <div class="history-metrics">
                         <div class="metric-row">
                             <span class="metric-label">Debut Set &amp; Date:</span>
-                            <span class="metric-value">${h.debutSet} (${h.debutDate})</span>
+                            <span class="metric-value">${escapeHtml(h.debutSet)} (${escapeHtml(h.debutDate)})</span>
                         </div>
                         <div class="metric-row">
                             <span class="metric-label">Official Ascension Date:</span>
-                            <span class="metric-value">${h.ascensionDate}</span>
+                            <span class="metric-value">${escapeHtml(h.ascensionDate)}</span>
                         </div>
                         <div class="metric-row">
                             <span class="metric-label">Active Competitive Span:</span>
@@ -649,7 +604,7 @@ function renderLLFeed() {
                         </div>
                         <div class="metric-row">
                             <span class="metric-label">Final LL Points:</span>
-                            <span class="metric-value">${h.points.toLocaleString()} pts</span>
+                            <span class="metric-value">${Number(h.points).toLocaleString()} pts</span>
                         </div>
                     </div>
                 </div>
@@ -757,6 +712,15 @@ function renderActiveFeed() {
     const mult = activeMultiplierFilter.value;
     const sortBy = activeSortOrder.value;
 
+    if (heroDataError) {
+        activeStatsBar.innerHTML = `
+            <span>Active CC leaderboard unavailable</span>
+            <span>Updated: <strong>${escapeHtml(heroDataLastUpdated || 'Unavailable')}</strong> (${escapeHtml(heroDataSourceStatus)})</span>
+        `;
+        renderHeroDataError(activeFeed, "Unable to Load Active CC Leaderboard", heroDataError);
+        return;
+    }
+
     const expandedIds = new Set(
         [...document.querySelectorAll('#activeFeed .entry-card.expanded')].map(el => el.dataset.heroId)
     );
@@ -794,7 +758,7 @@ function renderActiveFeed() {
     const dangerCount = rankedAll.filter(h => h.points >= 750).length;
 
     activeStatsBar.innerHTML = `
-        <span>Showing <strong>${filtered.length}</strong> of <strong>${rankedAll.length}</strong> legal CC heroes &bull; Updated: <strong>${heroDataLastUpdated || 'N/A'}</strong> (${heroDataSourceStatus})</span>
+        <span>Showing <strong>${filtered.length}</strong> of <strong>${rankedAll.length}</strong> legal CC heroes &bull; Updated: <strong>${escapeHtml(heroDataLastUpdated || 'N/A')}</strong> (${escapeHtml(heroDataSourceStatus)})</span>
         <span>In Danger Zone (750+ pts): <strong>${dangerCount}</strong></span>
     `;
 
@@ -830,13 +794,13 @@ function renderActiveFeed() {
         }
 
         return `
-            <article class="entry-card ${isExpanded ? 'expanded' : ''}" data-hero-id="${h.id}" onclick="toggleCardExpand(this)">
+            <article class="entry-card ${isExpanded ? 'expanded' : ''}" data-hero-id="${escapeHtml(h.id)}" onclick="toggleCardExpand(this)">
                 <div>
                     <div class="entry-header">
-                        <div class="card-title"><span class="rank-num">#${h.rank}</span>${h.hero}</div>
+                        <div class="card-title"><span class="rank-num">#${h.rank}</span>${escapeHtml(h.hero)}</div>
                         <span class="badge ${badgeClass}">${h.points} / 1,000</span>
                     </div>
-                    <div class="meta-row">${h.heroClass} &bull; Multiplier: ${h.multiplier}</div>
+                    <div class="meta-row">${escapeHtml(h.heroClass)} &bull; Multiplier: ${escapeHtml(h.multiplier)}</div>
 
                     <div class="progress-wrapper">
                         <div class="progress-labels">
@@ -848,7 +812,7 @@ function renderActiveFeed() {
                         </div>
                     </div>
 
-                    <div class="weapon-tag"><span>Signature Weapon:</span> ${h.weapon}</div>
+                    <div class="weapon-tag"><span>Signature Weapon:</span> ${escapeHtml(h.weapon)}</div>
                 </div>
 
                 <div class="expand-hint">
@@ -860,18 +824,18 @@ function renderActiveFeed() {
                     <div class="history-metrics">
                         <div class="metric-row">
                             <span class="metric-label">Debut Release:</span>
-                            <span class="metric-value">${h.debutSet}</span>
+                            <span class="metric-value">${escapeHtml(h.debutSet)}</span>
                         </div>
                         <div class="metric-row">
                             <span class="metric-label">Recent Highlight:</span>
-                            <span class="metric-value">${h.recentHighlight}</span>
+                            <span class="metric-value">${escapeHtml(h.recentHighlight)}</span>
                         </div>
                     </div>
 
                     <div class="sim-box">
                         <div class="sim-header">
-                            <span class="sim-title">Path to 1,000 Simulator (${h.multiplier})</span>
-                            <button type="button" class="sim-reset-link" onclick="resetHeroSimulator('${h.id}')">Reset</button>
+                            <span class="sim-title">Path to 1,000 Simulator (${escapeHtml(h.multiplier)})</span>
+                            <button type="button" class="sim-reset-link" onclick="resetHeroSimulator('${escapeHtml(h.id)}')">Reset</button>
                         </div>
 
                         <div class="sim-solo-grid">
@@ -884,54 +848,54 @@ function renderActiveFeed() {
                                 <span class="solo-label">Calling / US Nats<br>(+${formatPts(callingGain)} ea)</span>
                             </div>
                             <div class="solo-pill">
-                                <span class="solo-count" id="solo-pq-${h.id}">${soloPQ}</span>
-                                <span class="solo-label">Pro Quests<br>(<span id="pq-gain-${h.id}">+${formatPts(pqGain)} pts/win</span>)</span>
+                                <span class="solo-count" id="solo-pq-${escapeHtml(h.id)}">${soloPQ}</span>
+                                <span class="solo-label">Pro Quests<br>(<span id="pq-gain-${escapeHtml(h.id)}">+${formatPts(pqGain)} pts/win</span>)</span>
                             </div>
                         </div>
 
                         <div class="sim-row">
                             <div class="sim-event-info">
                                 <span class="sim-event-name">Pro Tour / Worlds Win</span>
-                                <span class="sim-event-pts">100 base &times; ${h.multiplier} = +${formatPts(ptGain)} pts</span>
+                                <span class="sim-event-pts">100 base &times; ${escapeHtml(h.multiplier)} = +${formatPts(ptGain)} pts</span>
                             </div>
                             <div class="stepper">
-                                <button type="button" class="step-btn" onclick="updateSimulator('${h.id}', 'pt', -1)">&minus;</button>
-                                <span class="step-val" id="sim-pt-${h.id}">${state.pt}</span>
-                                <button type="button" class="step-btn" onclick="updateSimulator('${h.id}', 'pt', 1)">+</button>
+                                <button type="button" class="step-btn" onclick="updateSimulator('${escapeHtml(h.id)}', 'pt', -1)">&minus;</button>
+                                <span class="step-val" id="sim-pt-${escapeHtml(h.id)}">${state.pt}</span>
+                                <button type="button" class="step-btn" onclick="updateSimulator('${escapeHtml(h.id)}', 'pt', 1)">+</button>
                             </div>
                         </div>
 
                         <div class="sim-row">
                             <div class="sim-event-info">
                                 <span class="sim-event-name">The Calling / US Nats Win</span>
-                                <span class="sim-event-pts">50 base &times; ${h.multiplier} = +${formatPts(callingGain)} pts</span>
+                                <span class="sim-event-pts">50 base &times; ${escapeHtml(h.multiplier)} = +${formatPts(callingGain)} pts</span>
                             </div>
                             <div class="stepper">
-                                <button type="button" class="step-btn" onclick="updateSimulator('${h.id}', 'calling', -1)">&minus;</button>
-                                <span class="step-val" id="sim-calling-${h.id}">${state.calling}</span>
-                                <button type="button" class="step-btn" onclick="updateSimulator('${h.id}', 'calling', 1)">+</button>
+                                <button type="button" class="step-btn" onclick="updateSimulator('${escapeHtml(h.id)}', 'calling', -1)">&minus;</button>
+                                <span class="step-val" id="sim-calling-${escapeHtml(h.id)}">${state.calling}</span>
+                                <button type="button" class="step-btn" onclick="updateSimulator('${escapeHtml(h.id)}', 'calling', 1)">+</button>
                             </div>
                         </div>
 
                         <div class="sim-row">
                             <div class="sim-event-info">
                                 <span class="sim-event-name">Pro Quest / RTN Win</span>
-                                <span class="sim-event-pts">Base pts: <input type="number" class="pq-base-input" min="1" max="25" step="0.5" value="${state.pqBase}" onchange="updateSimulator('${h.id}', 'pqBase', this.value, true)"> &times; ${h.multiplier}</span>
+                                <span class="sim-event-pts">Base pts: <input type="number" class="pq-base-input" min="1" max="25" step="0.5" value="${state.pqBase}" onchange="updateSimulator('${escapeHtml(h.id)}', 'pqBase', this.value, true)"> &times; ${escapeHtml(h.multiplier)}</span>
                             </div>
                             <div class="stepper">
-                                <button type="button" class="step-btn" onclick="updateSimulator('${h.id}', 'pq', -1)">&minus;</button>
-                                <span class="step-val" id="sim-pq-${h.id}">${state.pq}</span>
-                                <button type="button" class="step-btn" onclick="updateSimulator('${h.id}', 'pq', 1)">+</button>
+                                <button type="button" class="step-btn" onclick="updateSimulator('${escapeHtml(h.id)}', 'pq', -1)">&minus;</button>
+                                <span class="step-val" id="sim-pq-${escapeHtml(h.id)}">${state.pq}</span>
+                                <button type="button" class="step-btn" onclick="updateSimulator('${escapeHtml(h.id)}', 'pq', 1)">+</button>
                             </div>
                         </div>
 
-                        <div class="sim-result-banner" id="sim-banner-${h.id}">
+                        <div class="sim-result-banner" id="sim-banner-${escapeHtml(h.id)}">
                             <div class="sim-result-top">
-                                <span id="sim-total-${h.id}">${h.points} / 1,000 pts (+0)</span>
-                                <span id="sim-status-${h.id}" style="color: var(--gold);">${remaining} pts short</span>
+                                <span id="sim-total-${escapeHtml(h.id)}">${h.points} / 1,000 pts (+0)</span>
+                                <span id="sim-status-${escapeHtml(h.id)}" style="color: var(--gold);">${remaining} pts short</span>
                             </div>
                             <div class="progress-track">
-                                <div class="progress-fill ${fillClass}" id="sim-bar-${h.id}" style="width: ${pct}%;"></div>
+                                <div class="progress-fill ${fillClass}" id="sim-bar-${escapeHtml(h.id)}" style="width: ${pct}%;"></div>
                             </div>
                         </div>
                     </div>
@@ -966,26 +930,34 @@ function toggleCardExpand(cardElement) {
 // 7. ASYNC JSON DATA LOADER & INITIALIZATION
 // ============================================================================
 async function loadLivingLegendData() {
+    heroDataError = "";
+    heroDataSourceStatus = "Loading...";
+    llStatsBar.innerHTML = `<span>Loading Living Legend standings from <strong>./data/living-legend-heroes.json</strong>...</span>`;
+    activeStatsBar.innerHTML = `<span>Loading Active CC leaderboard from <strong>./data/living-legend-heroes.json</strong>...</span>`;
+
     try {
         const response = await fetch(`${HERO_DATA_URL}?v=${Date.now()}`);
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
         }
+
         const data = await response.json();
-        livingLegendHeroes = Array.isArray(data.ascendedHeroes) && data.ascendedHeroes.length > 0
-            ? data.ascendedHeroes
-            : fallbackHeroData.ascendedHeroes;
-        activeClassicConstructedHeroes = Array.isArray(data.activeClassicConstructed) && data.activeClassicConstructed.length > 0
-            ? data.activeClassicConstructed
-            : fallbackHeroData.activeClassicConstructed;
-        heroDataLastUpdated = data.lastUpdated || fallbackHeroData.lastUpdated;
+        if (!Array.isArray(data.ascendedHeroes) || !Array.isArray(data.activeClassicConstructed)) {
+            throw new Error("Invalid JSON schema: expected ascendedHeroes and activeClassicConstructed arrays");
+        }
+
+        livingLegendHeroes = data.ascendedHeroes;
+        activeClassicConstructedHeroes = data.activeClassicConstructed;
+        heroDataLastUpdated = data.lastUpdated || "Unknown";
         heroDataSourceStatus = "JSON Loaded";
+        heroDataError = "";
     } catch (err) {
-        console.warn("Could not fetch ./data/living-legend-heroes.json, using full fallback data:", err);
-        livingLegendHeroes = fallbackHeroData.ascendedHeroes;
-        activeClassicConstructedHeroes = fallbackHeroData.activeClassicConstructed;
-        heroDataLastUpdated = fallbackHeroData.lastUpdated;
-        heroDataSourceStatus = "Fallback (Serve via HTTP/Live Server for external JSON)";
+        livingLegendHeroes = [];
+        activeClassicConstructedHeroes = [];
+        heroDataLastUpdated = "Unavailable";
+        heroDataSourceStatus = "Error";
+        heroDataError = err && err.message ? err.message : "Network or parse failure";
+        console.error("Failed to load ./data/living-legend-heroes.json:", err);
     }
 
     renderLLFeed();

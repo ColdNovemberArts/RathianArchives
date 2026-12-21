@@ -3,79 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rathian Archives | Flesh and Blood B&R and Living Legend Tracker</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Rathe Archives — Flesh and Blood B&amp;R &amp; Living Legend Tracker</title>
+    <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <h1>RATHIAN ARCHIVES</h1>
-            <p>Complete Flesh and Blood Banned, Restricted & Living Legend History (2021 – 2026)</p>
+    <header class="site-header">
+        <div class="header-inner">
+            <div>
+                <h1>Rathe Archives</h1>
+                <p class="subtitle">Flesh and Blood Banned &amp; Restricted History, Living Legend Standings &amp; Path-to-1,000 Simulator</p>
+            </div>
+            <nav class="tab-nav" aria-label="Primary Views">
+                <button type="button" class="tab-btn active" data-tab="bnr">Banned &amp; Restricted</button>
+                <button type="button" class="tab-btn" data-tab="ll">Living Legend Heroes</button>
+                <button type="button" class="tab-btn" data-tab="active">Active CC Leaderboard</button>
+            </nav>
         </div>
-        <nav class="tab-bar">
-            <button class="tab-btn active" data-tab="bnr">Banned &amp; Restricted Cards</button>
-            <button class="tab-btn" data-tab="ll">Living Legend Heroes</button>
-            <button class="tab-btn" data-tab="active">Active CC Leaderboard</button>
-        </nav>
     </header>
 
     <main class="container">
-        <!-- TAB 1: BANNED & RESTRICTED CARDS -->
+        <!-- TAB 1: BANNED & RESTRICTED -->
         <div id="bnrView">
             <section class="controls">
-                <input type="text" id="searchInput" placeholder="Search card name or developer notes...">
+                <input type="text" id="searchInput" placeholder="Search card name or ban notes...">
 
                 <select id="formatFilter">
                     <option value="ALL">All Formats</option>
                     <option value="Classic Constructed">Classic Constructed</option>
                     <option value="Blitz">Blitz</option>
                     <option value="Living Legend">Living Legend</option>
-                    <option value="Silver Age">Silver Age</option>
                     <option value="Commoner">Commoner</option>
+                    <option value="Silver Age">Silver Age</option>
                     <option value="Ultimate Pit Fight">Ultimate Pit Fight</option>
                 </select>
 
                 <select id="statusFilter">
                     <option value="ALL">All Actions</option>
                     <option value="Banned">Banned</option>
-                    <option value="Unbanned">Unbanned / Legal</option>
-                    <option value="Restricted">Restricted (1-of)</option>
-                    <option value="Unrestricted">Unrestricted</option>
                     <option value="Suspended">Suspended</option>
+                    <option value="Restricted">Restricted</option>
+                    <option value="Unbanned">Unbanned</option>
+                    <option value="Unrestricted">Unrestricted</option>
                 </select>
-            </section>
 
-            <section class="date-controls">
-                <div class="date-group">
-                    <label for="dateMode">Date Filter Mode:</label>
-                    <select id="dateMode">
-                        <option value="ALL">All Dates</option>
-                        <option value="EXACT">Exact Date Only</option>
-                        <option value="ON_OR_BEFORE">On or Before Date (Historical Snapshot)</option>
-                        <option value="RANGE">Between Two Dates</option>
-                    </select>
-                </div>
+                <select id="dateMode">
+                    <option value="ALL">All Dates</option>
+                    <option value="EXACT">Exact Announcement Date</option>
+                    <option value="ON_OR_BEFORE">On or Before Date</option>
+                    <option value="RANGE">Date Range</option>
+                </select>
 
-                <div class="date-group" id="singleDateWrapper" style="display:none;">
-                    <label for="targetDate">Select Date:</label>
+                <select id="announcementPreset">
+                    <option value="">Jump to Announcement Date...</option>
+                </select>
+
+                <div id="singleDateWrapper" class="date-group" style="display: none;">
                     <input type="date" id="targetDate">
                 </div>
 
-                <div class="date-group" id="rangeDateWrapper" style="display:none;">
-                    <label for="startDate">From:</label>
-                    <input type="date" id="startDate">
-                    <label for="endDate">To:</label>
-                    <input type="date" id="endDate">
+                <div id="rangeDateWrapper" class="date-group" style="display: none;">
+                    <input type="date" id="startDate" aria-label="Start date">
+                    <input type="date" id="endDate" aria-label="End date">
                 </div>
 
-                <div class="date-group">
-                    <label for="announcementPreset">Or Jump to LSS Update:</label>
-                    <select id="announcementPreset">
-                        <option value="">-- Select Official Effective Date --</option>
-                    </select>
-                </div>
-
-                <button id="resetFiltersBtn" class="btn-secondary">Reset Filters</button>
+                <button type="button" id="resetFiltersBtn" class="btn-secondary">Reset</button>
             </section>
 
             <section class="stats-bar" id="statsBar"></section>
@@ -85,27 +76,23 @@
         <!-- TAB 2: LIVING LEGEND HEROES (ASCENDED) -->
         <div id="llView" class="hidden">
             <section class="controls">
-                <input type="text" id="llSearchInput" placeholder="Search hero name, signature weapon, or class...">
+                <input type="text" id="llSearchInput" placeholder="Search ascended hero, class, weapon, or notes...">
 
                 <select id="llFormatFilter">
-                    <option value="ALL">All Formats (CC &amp; Blitz)</option>
-                    <option value="Classic Constructed">Classic Constructed (1,000+ pts)</option>
-                    <option value="Blitz">Blitz Archive (Retired Jan 1, 2026)</option>
+                    <option value="ALL">All Formats</option>
+                    <option value="Classic Constructed">Classic Constructed</option>
+                    <option value="Blitz">Blitz (Archived)</option>
                 </select>
 
                 <select id="llSortOrder">
-                    <option value="NEWEST">Sort: Most Recent Ascension</option>
-                    <option value="OLDEST">Sort: Earliest Ascension</option>
-                    <option value="POINTS">Sort: Highest LL Points</option>
+                    <option value="NEWEST">Sort: Most Recently Ascended</option>
+                    <option value="OLDEST">Sort: First Ascended</option>
+                    <option value="POINTS">Sort: Highest Final Points</option>
                 </select>
-            </section>
 
-            <section class="date-controls">
-                <div class="date-group">
-                    <label for="llAsOfDate">Ascended On or Before Date:</label>
-                    <input type="date" id="llAsOfDate">
-                </div>
-                <button id="llResetBtn" class="btn-secondary">Reset Hero Filters</button>
+                <input type="date" id="llAsOfDate" aria-label="Ascended on or before date">
+
+                <button type="button" id="llResetBtn" class="btn-secondary">Reset</button>
             </section>
 
             <section class="stats-bar" id="llStatsBar"></section>
@@ -138,7 +125,7 @@
                     <option value="NAME">Sort: Alphabetical (A–Z)</option>
                 </select>
 
-                <button id="activeResetBtn" class="btn-secondary">Reset</button>
+                <button type="button" id="activeResetBtn" class="btn-secondary">Reset</button>
             </section>
 
             <section class="stats-bar" id="activeStatsBar"></section>
@@ -146,6 +133,13 @@
         </div>
     </main>
 
-    <script src="app.js"></script>
+    <footer class="site-disclaimer">
+        <p>
+            This website is a fan-made project and is not affiliated with, endorsed, sponsored, or approved by Legend Story Studios.
+            <em>Flesh and Blood</em> and all associated names, marks, and card details are trademarks of Legend Story Studios.
+        </p>
+    </footer>
+
+    <script src="./app.js"></script>
 </body>
 </html>

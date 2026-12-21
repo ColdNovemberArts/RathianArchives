@@ -1,49 +1,16 @@
 {
-  "lastUpdated": "2026-12-16",
+  "lastUpdated": "2026-12-21",
   "ascendedHeroes": [
     {
       "hero": "Bravo, Star of the Show",
       "format": "Classic Constructed",
-      "heroClass": "Elemental Guardian",
-      "weapon": "None (Paired with Anothos / Titan's Fist)",
+      "heroClass": "Guardian",
+      "weapon": "Anothos",
       "points": 1582,
       "debutDate": "2022-02-04",
       "debutSet": "Everfest",
       "ascensionDate": "2022-06-24",
-      "notes": "First hero in Flesh and Blood history to attain Living Legend status, dominating Pro Tour: New Jersey and Spring 2022 events."
-    },
-    {
-      "hero": "Chane, Bound by Shadow",
-      "format": "Classic Constructed",
-      "heroClass": "Shadow Runeblade",
-      "weapon": "Galaxxi Black",
-      "points": 1102,
-      "debutDate": "2021-05-07",
-      "debutSet": "Monarch",
-      "ascensionDate": "2022-06-24",
-      "notes": "Ascended alongside Bravo, Star of the Show after Pro Quest Season 2, unlocking Seeds of Agony in CC."
-    },
-    {
-      "hero": "Prism, Sculptor of Arc Light",
-      "format": "Classic Constructed",
-      "heroClass": "Light Illusionist",
-      "weapon": "Luminaris",
-      "points": 1098,
-      "debutDate": "2021-05-07",
-      "debutSet": "Monarch",
-      "ascensionDate": "2022-08-30",
-      "notes": "Third hero to ascend in Classic Constructed, retiring the original Luminaris."
-    },
-    {
-      "hero": "Oldhim, Grandfather of Eternity",
-      "format": "Classic Constructed",
-      "heroClass": "Elemental Guardian",
-      "weapon": "Winter's Wail",
-      "points": 1186,
-      "debutDate": "2021-09-24",
-      "debutSet": "Tales of Aria",
-      "ascensionDate": "2023-07-07",
-      "notes": "Ascended after defining defensive fatigue and disruption across 2022–2023."
+      "notes": "Listed as LL (1,582 pts) in official/tracker results; verify exact ascension date on fabtcg.com."
     },
     {
       "hero": "Briar, Warden of Thorns",
@@ -53,195 +20,43 @@
       "points": 1158,
       "debutDate": "2021-09-24",
       "debutSet": "Tales of Aria",
-      "ascensionDate": "2023-09-19",
-      "notes": "Crossed 1,000 points following 2023 Nationals season, retiring Rosetta Thorn from Classic Constructed."
+      "ascensionDate": "2024-01-01",
+      "notes": "Listed as LL (1,158 pts, 2024); verify exact ascension date."
     },
     {
-      "hero": "Lexi, Livewire",
+
+
+      "hero": "Chane, Bound by Shadow",
       "format": "Classic Constructed",
-      "heroClass": "Elemental Ranger",
-      "weapon": "Voltaire, Strike Twice",
-      "points": 1036,
-      "debutDate": "2021-09-24",
-      "debutSet": "Tales of Aria",
-      "ascensionDate": "2023-11-06",
-      "notes": "Completed the Tales of Aria trio's ascension following Outsiders and World Championship: Barcelona."
+      "heroClass": "Shadow Runeblade",
+      "weapon": "Galaxxi Black",
+      "points": 1102,
+      "debutDate": "2021-05-07",
+      "debutSet": "Monarch",
+      "ascensionDate": "2023-01-01",
+      "notes": "Listed as LL (1,102 pts, 2023); verify exact ascension date."
     },
     {
-      "hero": "Iyslander, Stormbind",
+      "hero": "Prism, Sculptor of Arc Light",
       "format": "Classic Constructed",
-      "heroClass": "Elemental Wizard",
-      "weapon": "Kraken's Aethervein",
-      "points": 1012,
-      "debutDate": "2022-06-24",
-      "debutSet": "Uprising",
-      "ascensionDate": "2023-12-01",
-      "notes": "Ascended after dominant instant-speed Ice disruption runs across 2023."
-    },
-    {
-      "hero": "Dromai, Ash Artist",
-      "format": "Classic Constructed",
-      "heroClass": "Draconic Illusionist",
-      "weapon": "Storm of Sandikai",
-      "points": 1096,
-      "debutDate": "2022-06-24",
-      "debutSet": "Uprising",
-      "ascensionDate": "2024-04-19",
-      "notes": "Retired her dragon army and Storm of Sandikai following Pro Tour: Los Angeles and Pro Quest season."
-    },
-    {
-      "hero": "Viserai, Rune Blood",
-      "format": "Classic Constructed",
-      "heroClass": "Runeblade",
-      "weapon": "Nebula Blade",
-      "points": 1051,
-      "debutDate": "2020-03-27",
-      "debutSet": "Arcane Rising",
-      "ascensionDate": "2025-02-28",
-      "notes": "Flesh and Blood's original Runeblade ascended nearly five years after his debut in Arcane Rising."
-    },
-    {
-      "hero": "Zen, Tamer of Purpose",
-      "format": "Classic Constructed",
-      "heroClass": "Mystic Ninja",
-      "weapon": "Tiger Taming Khakkara",
-      "points": 1000,
-      "debutDate": "2024-05-31",
-      "debutSet": "Part the Mistveil",
-      "ascensionDate": "2025-04-25",
-      "notes": "Hit exactly 1,000 points during Pro Quest: Singapore after defining the 2024–2025 Mystic era."
-    },
-    {
-      "hero": "Enigma, Ledger of Ancestry",
-      "format": "Classic Constructed",
-      "heroClass": "Mystic Illusionist",
-      "weapon": "Cosmo, Scroll of Ancestral Tapestry",
-      "points": 1046,
-      "debutDate": "2024-05-31",
-      "debutSet": "Part the Mistveil",
-      "ascensionDate": "2025-04-25",
-      "notes": "Ascended on the same day as Zen during Pro Quest: Singapore."
+      "heroClass": "Light Illusionist",
+      "weapon": "Luminaris",
+      "points": 1098,
+      "debutDate": "2021-05-07",
+      "debutSet": "Monarch",
+      "ascensionDate": "2023-01-01",
+      "notes": "Listed as LL (1,098 pts); verify exact ascension date."
     },
     {
       "hero": "Aurora, Shooting Star",
       "format": "Classic Constructed",
-      "heroClass": "Elemental Runeblade",
+      "heroClass": "Lightning Runeblade",
       "weapon": "Star Fall",
       "points": 1051,
-      "debutDate": "2024-09-20",
+      "debutDate": "2024-09-27",
       "debutSet": "Rosetta",
-      "ascensionDate": "2025-05-09",
-      "notes": "Surged to Living Legend in under eight months following Rosetta's release."
-    },
-    {
-      "hero": "Nuu, Alluring Desire",
-      "format": "Classic Constructed",
-      "heroClass": "Mystic Assassin",
-      "weapon": "Beckoning Mistblade",
-      "points": 1004,
-      "debutDate": "2024-05-31",
-      "debutSet": "Part the Mistveil",
-      "ascensionDate": "2025-06-20",
-      "notes": "Completed the Part the Mistveil trio's ascension into Living Legend."
-    },
-    {
-      "hero": "Dash, Inventor Extraordinaire",
-      "format": "Classic Constructed",
-      "heroClass": "Mechanologist",
-      "weapon": "Teklo Plasma Pistol",
-      "points": 1014,
-      "debutDate": "2020-03-27",
-      "debutSet": "Arcane Rising",
-      "ascensionDate": "2025-07-11",
-      "notes": "Original Arcane Rising Mechanologist crossed 1,000 points over five years after debut."
-    },
-    {
-      "hero": "Azalea, Ace in the Hole",
-      "format": "Classic Constructed",
-      "heroClass": "Ranger",
-      "weapon": "Death Dealer",
-      "points": 1036,
-      "debutDate": "2020-03-27",
-      "debutSet": "Arcane Rising",
-      "ascensionDate": "2025-07-18",
-      "notes": "Original Arcane Rising Ranger ascended following Pro Tour: Singapore."
-    },
-    {
-      "hero": "Kano, Dracai of Aether",
-      "format": "Classic Constructed",
-      "heroClass": "Wizard",
-      "weapon": "Crucible of Aetherweave",
-      "points": 1028,
-      "debutDate": "2020-03-27",
-      "debutSet": "Arcane Rising",
-      "ascensionDate": "2025-12-19",
-      "notes": "Completed the ascension of all four original Arcane Rising heroes after Battle Hardened: Vienna."
-    },
-    {
-      "hero": "Florian, Rotwood Harbinger",
-      "format": "Classic Constructed",
-      "heroClass": "Elemental Runeblade",
-      "weapon": "Rotwood Reaper",
-      "points": 1029,
-      "debutDate": "2024-09-20",
-      "debutSet": "Rosetta",
-      "ascensionDate": "2026-01-23",
-      "notes": "Earth Runeblade from Rosetta ascended in January 2026."
-    },
-    {
-      "hero": "Kayo, Armed and Dangerous",
-      "format": "Classic Constructed",
-      "heroClass": "Brute",
-      "weapon": "Mandible Claw",
-      "points": 1014,
-      "debutDate": "2024-02-02",
-      "debutSet": "Heavy Hitters",
-      "ascensionDate": "2026-03-13",
-      "notes": "Heavy Hitters Brute champion crossed 1,000 points in March 2026."
-    },
-    {
-      "hero": "Verdance, Thorn of the Rose",
-      "format": "Classic Constructed",
-      "heroClass": "Elemental Wizard",
-      "weapon": "Staff of Verdant Shoots",
-      "points": 1019,
-      "debutDate": "2024-09-20",
-      "debutSet": "Rosetta",
-      "ascensionDate": "2026-03-20",
-      "notes": "Earth Wizard from Rosetta ascended one week after Kayo."
-    },
-    {
-      "hero": "Prism, Awakener of Sol",
-      "format": "Classic Constructed",
-      "heroClass": "Light Illusionist",
-      "weapon": "Luminaris, Angel's Glow / Celestial Fury",
-      "points": 1010,
-      "debutDate": "2023-07-14",
-      "debutSet": "Dusk till Dawn",
-      "ascensionDate": "2026-07-03",
-      "notes": "Second incarnation of Prism ascended during 2026 National Championships."
-    },
-    {
-      "hero": "Victor Goldmane, High and Mighty",
-      "format": "Classic Constructed",
-      "heroClass": "Guardian",
-      "weapon": "Miller's Grindstone",
-      "points": 1033,
-      "debutDate": "2024-02-02",
-      "debutSet": "Heavy Hitters",
-      "ascensionDate": "2026-07-10",
-      "notes": "Heavy Hitters Clash Guardian ascended in July 2026."
-    },
-    {
-      "hero": "Dash I/O",
-      "format": "Classic Constructed",
-      "heroClass": "Mechanologist",
-      "weapon": "Symbiosis Shot",
-      "points": 1018,
-      "debutDate": "2023-10-06",
-      "debutSet": "Bright Lights",
-      "ascensionDate": "2026-10-16",
-      "notes": "Ascended following Week 3 of Pro Quest: London."
+      "ascensionDate": "2025-01-01",
+      "notes": "Listed as LL (1,051 pts); verify exact ascension date."
     },
     {
       "hero": "Kassai of the Golden Sand",
@@ -252,183 +67,106 @@
       "debutDate": "2024-02-02",
       "debutSet": "Heavy Hitters",
       "ascensionDate": "2026-10-16",
-      "notes": "Ascended alongside Dash I/O and Oscilio after Week 3 of Pro Quest: London."
+      "notes": "Retired October 16, 2026 (1,048 pts)."
+    },
+    {
+      "hero": "Victor Goldmane, High and Mighty",
+      "format": "Classic Constructed",
+      "heroClass": "Guardian",
+      "weapon": "Miller's Grindstone",
+      "points": 1033,
+      "debutDate": "2024-02-02",
+      "debutSet": "Heavy Hitters",
+      "ascensionDate": "2026-07-10",
+      "notes": "Retired July 10, 2026 (1,033 pts)."
+    },
+    {
+      "hero": "Florian, Rotwood Harbinger",
+      "format": "Classic Constructed",
+      "heroClass": "Earth Runeblade",
+      "weapon": "Rotwood Reaper",
+      "points": 1029,
+      "debutDate": "2024-09-27",
+      "debutSet": "Rosetta",
+      "ascensionDate": "2026-01-01",
+      "notes": "Listed as LL (1,029 pts, 2026); verify exact ascension date."
+    },
+    {
+      "hero": "Kano, Dracai of Aether",
+      "format": "Classic Constructed",
+      "heroClass": "Wizard",
+      "weapon": "Crucible of Aetherweave",
+      "points": 1028,
+      "debutDate": "2019-10-11",
+      "debutSet": "Welcome to Rathe",
+      "ascensionDate": "2022-01-01",
+      "notes": "Listed as LL (1,028 pts, 2022); verify exact ascension date."
+    },
+    {
+      "hero": "Verdance, Thorn of the Rose",
+      "format": "Classic Constructed",
+      "heroClass": "Earth Wizard",
+      "weapon": "Staff of Verdant Shoots",
+      "points": 1019,
+      "debutDate": "2024-09-27",
+      "debutSet": "Rosetta",
+      "ascensionDate": "2026-01-01",
+      "notes": "Listed as LL (1,019 pts, 2026); verify exact ascension date."
+    },
+    {
+      "hero": "Kayo, Armed and Dangerous",
+      "format": "Classic Constructed",
+      "heroClass": "Brute",
+      "weapon": "Mandible Claw",
+      "points": 1014,
+      "debutDate": "2024-02-02",
+      "debutSet": "Heavy Hitters",
+      "ascensionDate": "2026-01-01",
+      "notes": "Listed as LL (1,014 pts, 2026); verify exact ascension date."
     },
     {
       "hero": "Oscilio, Constella Intelligence",
       "format": "Classic Constructed",
-      "heroClass": "Elemental Wizard",
+      "heroClass": "Lightning Wizard",
       "weapon": "Volzar, the Lightning Rod",
       "points": 1013,
-      "debutDate": "2024-09-20",
+      "debutDate": "2024-09-27",
       "debutSet": "Rosetta",
-      "ascensionDate": "2026-10-16",
-      "notes": "Completed the ascension of all four Rosetta heroes during Pro Quest: London Week 3."
+      "ascensionDate": "2026-01-01",
+      "notes": "Listed as LL (1,013 pts, 2026); verify exact ascension date."
     },
     {
-      "hero": "Arakni, Marionette",
+      "hero": "Iyslander, Stormbind",
       "format": "Classic Constructed",
-      "heroClass": "Assassin",
-      "weapon": "Hunter's Klaive",
-      "points": 1015,
-      "debutDate": "2025-01-31",
-      "debutSet": "The Hunted",
-      "ascensionDate": "2026-10-23",
-      "notes": "Ascended alongside Fai after Week 4 of Pro Quest: London."
-    },
-    {
-      "hero": "Fai, Rising Rebellion",
-      "format": "Classic Constructed",
-      "heroClass": "Draconic Ninja",
-      "weapon": "Searing Emberblade",
-      "points": 1022,
+      "heroClass": "Ice Wizard",
+      "weapon": "Kraken's Aethervein",
+      "points": 1012,
       "debutDate": "2022-06-24",
       "debutSet": "Uprising",
-      "ascensionDate": "2026-10-23",
-      "notes": "Completed the Uprising trio's ascension after more than four years in Classic Constructed."
+      "ascensionDate": "2025-01-01",
+      "notes": "Listed as LL (1,012 pts, 2025); verify exact ascension date."
     },
     {
-      "hero": "Cindra, Dracai of Retribution",
+      "hero": "Prism, Awakener of Sol",
       "format": "Classic Constructed",
-      "heroClass": "Draconic Ninja",
-      "weapon": "Kunai of Retribution",
-      "points": 1085,
-      "debutDate": "2025-01-31",
-      "debutSet": "The Hunted",
-      "ascensionDate": "2026-10-30",
-      "notes": "Ascended following Week 5 of Pro Quest: London and Calling: Mexico City."
+      "heroClass": "Illusionist",
+      "weapon": "Luminaris, Angel's Glow",
+      "points": 1010,
+      "debutDate": "2023-10-06",
+      "debutSet": "Dusk till Dawn",
+      "ascensionDate": "2026-01-01",
+      "notes": "Listed as LL (1,010 pts, 2026); verify exact ascension date."
     },
     {
-      "hero": "Viserai",
-      "format": "Blitz",
-      "heroClass": "Runeblade",
-      "weapon": "Nebula Blade",
-      "points": 1018,
-      "debutDate": "2020-03-27",
-      "debutSet": "Arcane Rising",
-      "ascensionDate": "2022-05-02",
-      "notes": "First young hero to reach Living Legend status in Blitz Constructed."
-    },
-    {
-      "hero": "Oldhim",
-      "format": "Blitz",
-      "heroClass": "Elemental Guardian",
-      "weapon": "Winter's Wail",
-      "points": 1044,
-      "debutDate": "2021-09-24",
-      "debutSet": "Tales of Aria",
-      "ascensionDate": "2023-05-04",
-      "notes": "Ascended in Blitz alongside young Iyslander in May 2023."
-    },
-    {
-      "hero": "Iyslander",
-      "format": "Blitz",
-      "heroClass": "Elemental Wizard",
-      "weapon": "Kraken's Aethervein",
-      "points": 1128,
-      "debutDate": "2022-02-04",
-      "debutSet": "Everfest",
-      "ascensionDate": "2023-05-04",
-      "notes": "Ascended alongside young Oldhim, unbanning Hypothermia and Aether Icevein in Blitz."
-    },
-    {
-      "hero": "Chane",
-      "format": "Blitz",
-      "heroClass": "Shadow Runeblade",
-      "weapon": "Galaxxi Black",
-      "points": 1008,
-      "debutDate": "2021-05-07",
-      "debutSet": "Monarch",
-      "ascensionDate": "2023-11-24",
-      "notes": "Ascended during Skirmish Season 8 in November 2023."
-    },
-    {
-      "hero": "Kano",
-      "format": "Blitz",
-      "heroClass": "Wizard",
-      "weapon": "Crucible of Aetherweave",
-      "points": 1070,
-      "debutDate": "2020-03-27",
-      "debutSet": "Arcane Rising",
-      "ascensionDate": "2023-12-01",
-      "notes": "Ascended on the same day as Kassai, Cintari Sellsword."
-    },
-    {
-      "hero": "Kassai, Cintari Sellsword",
-      "format": "Blitz",
-      "heroClass": "Warrior",
-      "weapon": "Cintari Saber",
-      "points": 1170,
-      "debutDate": "2021-10-29",
-      "debutSet": "Crucible of War",
-      "ascensionDate": "2023-12-01",
-      "notes": "Ascended during Skirmish Season 8 at 1,170 points."
-    },
-    {
-      "hero": "Ira, Crimson Haze",
-      "format": "Blitz",
-      "heroClass": "Ninja",
-      "weapon": "Edge of Autumn",
-      "points": 1178,
-      "debutDate": "2019-08-31",
-      "debutSet": "Ira Welcome Deck",
-      "ascensionDate": "2023-12-08",
-      "notes": "Flesh and Blood's original Welcome Deck hero ascended during Skirmish Season 8."
-    },
-    {
-      "hero": "Briar",
-      "format": "Blitz",
-      "heroClass": "Elemental Runeblade",
-      "weapon": "Rosetta Thorn",
-      "points": 1046,
-      "debutDate": "2021-09-24",
-      "debutSet": "Tales of Aria",
-      "ascensionDate": "2024-09-06",
-      "notes": "Ascended in Blitz in September 2024."
-    },
-    {
-      "hero": "Dash",
-      "format": "Blitz",
+      "hero": "Dash I/O",
+      "format": "Classic Constructed",
       "heroClass": "Mechanologist",
-      "weapon": "Teklo Plasma Pistol",
-      "points": 1048,
-      "debutDate": "2020-03-27",
-      "debutSet": "Arcane Rising",
-      "ascensionDate": "2024-09-06",
-      "notes": "Ascended alongside young Briar in September 2024."
-    },
-    {
-      "hero": "Rhinar",
-      "format": "Blitz",
-      "heroClass": "Brute",
-      "weapon": "Romping Club",
-      "points": 1126,
-      "debutDate": "2019-10-11",
-      "debutSet": "Welcome to Rathe",
-      "ascensionDate": "2024-09-13",
-      "notes": "First Welcome to Rathe young hero to attain Living Legend in Blitz."
-    },
-    {
-      "hero": "Victor Goldmane",
-      "format": "Blitz",
-      "heroClass": "Guardian",
-      "weapon": "Miller's Grindstone",
-      "points": 1005,
-      "debutDate": "2024-02-02",
-      "debutSet": "Heavy Hitters",
-      "ascensionDate": "2024-12-13",
-      "notes": "Ascended in Blitz in December 2024."
-    },
-    {
-      "hero": "Blaze, Firemind",
-      "format": "Blitz",
-      "heroClass": "Wizard",
-      "weapon": "Crucible of Aetherweave",
-      "points": 1016,
-      "debutDate": "2024-04-01",
-      "debutSet": "Convention Promo",
-      "ascensionDate": "2025-11-21",
-      "notes": "Final hero to cross 1,000 points in Blitz before LSS retired the Blitz LL leaderboard on Jan 1, 2026."
+      "weapon": "Teklo Leveler",
+      "points": 1004,
+      "debutDate": "2023-11-03",
+      "debutSet": "Bright Lights",
+      "ascensionDate": "2026-10-16",
+      "notes": "Retired October 16, 2026 (1,004 pts)."
     }
   ],
   "activeClassicConstructed": [
@@ -439,18 +177,18 @@
       "weapon": "Dawnblade",
       "points": 833,
       "multiplier": "1.5x",
-      "debutSet": "Welcome to Rathe (Oct 2019)",
-      "recentHighlight": "2nd Calling: Sydney 2026, 3rd Calling: Shenzhen 2026"
+      "debutSet": "Welcome to Rathe",
+      "recentHighlight": "3rd Calling: Shenzhen 2026; 2nd Calling: Sydney 2026 (verify live fabtcg.com total)"
     },
     {
       "id": "katsu",
       "hero": "Katsu, the Wanderer",
       "heroClass": "Ninja",
       "weapon": "Harmonized Kodachi",
-      "points": 803,
+      "points": 818,
       "multiplier": "1.5x",
-      "debutSet": "Welcome to Rathe (Oct 2019)",
-      "recentHighlight": "1st National Championship 2026 - Australia"
+      "debutSet": "Welcome to Rathe",
+      "recentHighlight": "1st National Championship 2026 - Australia (818 in official snippet; 803 in tracker)"
     },
     {
       "id": "bravo",
@@ -459,68 +197,68 @@
       "weapon": "Anothos",
       "points": 775,
       "multiplier": "1.5x",
-      "debutSet": "Welcome to Rathe (Oct 2019)",
-      "recentHighlight": "Original Welcome to Rathe Guardian contender"
+      "debutSet": "Welcome to Rathe",
+      "recentHighlight": "Active CC contender (verify live fabtcg.com total)"
     },
     {
       "id": "boltyn",
       "hero": "Ser Boltyn, Breaker of Dawn",
       "heroClass": "Light Warrior",
       "weapon": "Raydn, Duskbane",
-      "points": 658,
+      "points": 673,
       "multiplier": "1.5x",
-      "debutSet": "Monarch (May 2021)",
-      "recentHighlight": "Top 8 Calling: Shenzhen & Sydney 2026"
+      "debutSet": "Monarch",
+      "recentHighlight": "673 in official snippet; 658 in tracker"
     },
     {
-      "id": "gravy",
+      "id": "gravy-bones",
       "hero": "Gravy Bones, Shipwrecked Looter",
-      "heroClass": "Pirate Necromancer",
+      "heroClass": "Necromancer",
       "weapon": "Compass of Sunken Depths",
-      "points": 649,
+      "points": 659,
       "multiplier": "1.0x",
-      "debutSet": "High Seas (Jun 2025)",
-      "recentHighlight": "Top 8 World Championship & Calling: Paris 2026"
-    },
-    {
-      "id": "jarl",
-      "hero": "Jarl Vetreiði",
-      "heroClass": "Elemental Guardian",
-      "weapon": "Summit, the Unforgiving",
-      "points": 452,
-      "multiplier": "1.5x",
-      "debutSet": "Armory Deck Origins (Nov 2024)",
-      "recentHighlight": "2nd Calling: Paris 2026, 3rd Calling: Sydney 2026"
+      "debutSet": "High Seas",
+      "recentHighlight": "5th Calling: Paris 2026; 5th World Championship: Paris 2026 (verify multiplier)"
     },
     {
       "id": "levia",
       "hero": "Levia, Shadowborn Abomination",
       "heroClass": "Shadow Brute",
       "weapon": "Hexagore, the Death Hydra",
-      "points": 444,
+      "points": 543,
       "multiplier": "1.5x",
-      "debutSet": "Monarch (May 2021)",
-      "recentHighlight": "Consistent Shadow Brute contender"
+      "debutSet": "Monarch",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
+    },
+    {
+      "id": "jarl-vetreidi",
+      "hero": "Jarl Vetreiði",
+      "heroClass": "Elemental Guardian",
+      "weapon": "Summit, the Unforgiving",
+      "points": 467,
+      "multiplier": "1.0x",
+      "debutSet": "Rosetta",
+      "recentHighlight": "3rd Calling: Sydney 2026; 2nd Calling: Paris 2026 (verify multiplier)"
     },
     {
       "id": "rhinar",
       "hero": "Rhinar, Reckless Rampage",
       "heroClass": "Brute",
       "weapon": "Romping Club",
-      "points": 432,
+      "points": 417,
       "multiplier": "1.5x",
-      "debutSet": "Welcome to Rathe (Oct 2019)",
-      "recentHighlight": "Last remaining original Welcome to Rathe Brute"
+      "debutSet": "Welcome to Rathe",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
       "id": "uzuri",
       "hero": "Uzuri, Switchblade",
       "heroClass": "Assassin",
-      "weapon": "Spider's Bite / Nerve Scalpel",
+      "weapon": "Spider's Bite",
       "points": 411,
       "multiplier": "1.5x",
-      "debutSet": "Outsiders (Mar 2023)",
-      "recentHighlight": "Outsiders stealth Assassin specialist"
+      "debutSet": "Outsiders",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
       "id": "fang",
@@ -529,8 +267,8 @@
       "weapon": "Obsidian Fire Vein",
       "points": 378,
       "multiplier": "1.0x",
-      "debutSet": "The Hunted (Jan 2025)",
-      "recentHighlight": "Draconic fealty Warrior from The Hunted"
+      "debutSet": "The Hunted",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
       "id": "vynnset",
@@ -538,29 +276,29 @@
       "heroClass": "Shadow Runeblade",
       "weapon": "Flail of Agony",
       "points": 309,
-      "multiplier": "1.5x",
-      "debutSet": "Dusk till Dawn (Jul 2023)",
-      "recentHighlight": "Only remaining active Shadow Runeblade in CC"
+      "multiplier": "1.0x",
+      "debutSet": "Heavy Hitters",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
-      "id": "arakni_huntsman",
+      "id": "arakni-huntsman",
       "hero": "Arakni, Huntsman",
       "heroClass": "Assassin",
       "weapon": "Spider's Bite",
-      "points": 266,
-      "multiplier": "1.5x",
-      "debutSet": "Dynasty (Nov 2022)",
-      "recentHighlight": "Original Contract Assassin"
+      "points": 302,
+      "multiplier": "1.0x",
+      "debutSet": "Dynasty",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
       "id": "teklovossen",
       "hero": "Teklovossen, Esteemed Magnate",
       "heroClass": "Mechanologist",
       "weapon": "Teklo Leveler",
-      "points": 248,
-      "multiplier": "1.5x",
-      "debutSet": "Bright Lights (Oct 2023)",
-      "recentHighlight": "Evo singularity Mechanologist"
+      "points": 257,
+      "multiplier": "1.0x",
+      "debutSet": "Bright Lights",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
       "id": "ira",
@@ -569,28 +307,28 @@
       "weapon": "Edge of Autumn",
       "points": 232,
       "multiplier": "1.5x",
-      "debutSet": "5th Anniversary Promo (Nov 2024)",
-      "recentHighlight": "Adult incarnation of Ira"
+      "debutSet": "Welcome to Rathe",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
-      "id": "arakni_slipped",
+      "id": "arakni-slip",
       "hero": "Arakni, 5L!p3d 7hRu 7h3 cR4X",
-      "heroClass": "Chaos Assassin",
-      "weapon": "Hunter's Klaive",
+      "heroClass": "Assassin",
+      "weapon": "Spider's Bite",
       "points": 206,
       "multiplier": "1.0x",
-      "debutSet": "The Hunted (Jan 2025)",
-      "recentHighlight": "Chaos Assassin identity-shifting hero"
+      "debutSet": "The Hunted",
+      "recentHighlight": "Official snippet lists 1.0x multiplier; 206 in tracker"
     },
     {
       "id": "riptide",
       "hero": "Riptide, Lurker of the Deep",
       "heroClass": "Ranger",
       "weapon": "Barbed Castaway",
-      "points": 141,
+      "points": 111,
       "multiplier": "1.5x",
-      "debutSet": "Outsiders (Mar 2023)",
-      "recentHighlight": "Trap-focused Ranger from Outsiders"
+      "debutSet": "Outsiders",
+      "recentHighlight": "Official snippet lists 1.5x multiplier; 111 in tracker"
     },
     {
       "id": "maxx",
@@ -599,8 +337,8 @@
       "weapon": "Banksy",
       "points": 84,
       "multiplier": "1.5x",
-      "debutSet": "Bright Lights (Oct 2023)",
-      "recentHighlight": "Hyper Driver Mechanologist"
+      "debutSet": "Bright Lights",
+      "recentHighlight": "Official snippet lists 1.5x multiplier; 84 in tracker"
     },
     {
       "id": "betsy",
@@ -609,158 +347,158 @@
       "weapon": "Pile Driver",
       "points": 54,
       "multiplier": "1.5x",
-      "debutSet": "Heavy Hitters (Feb 2024)",
-      "recentHighlight": "Wager-focused Guardian from Heavy Hitters"
+      "debutSet": "Heavy Hitters",
+      "recentHighlight": "Official snippet lists 1.5x multiplier; 54 in tracker"
     },
     {
       "id": "puffin",
       "hero": "Puffin, Hightail",
-      "heroClass": "Pirate Mechanologist",
+      "heroClass": "Mechanologist",
       "weapon": "Spitfire",
       "points": 51,
-      "multiplier": "1.0x",
-      "debutSet": "High Seas (Jun 2025)",
-      "recentHighlight": "Cog and sky-pirate Mechanologist"
+      "multiplier": "0.75x",
+      "debutSet": "High Seas",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
       "id": "pleiades",
       "hero": "Pleiades, Superstar",
-      "heroClass": "Revered Guardian",
+      "heroClass": "Guardian",
       "weapon": "Moment Maker",
       "points": 49,
-      "multiplier": "1.0x",
-      "debutSet": "Super Slam (Sep 2025)",
-      "recentHighlight": "Suspense-aura Guardian from Super Slam"
+      "multiplier": "0.75x",
+      "debutSet": "Super Slam",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
       "id": "marlynn",
       "hero": "Marlynn, Treasure Hunter",
-      "heroClass": "Pirate Ranger",
+      "heroClass": "Ranger",
       "weapon": "Hammerhead, Harpoon Cannon",
-      "points": 46,
-      "multiplier": "1.0x",
-      "debutSet": "High Seas (Jun 2025)",
-      "recentHighlight": "Harpoon and Gold Ranger from High Seas"
+      "points": 43,
+      "multiplier": "0.75x",
+      "debutSet": "High Seas",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
       "id": "valda",
       "hero": "Valda, Seismic Impact",
       "heroClass": "Guardian",
       "weapon": "High Riser",
-      "points": 42,
+      "points": 36,
       "multiplier": "1.0x",
-      "debutSet": "Mastery Pack Guardian (Aug 2025)",
-      "recentHighlight": "Seismic Surge Guardian"
+      "debutSet": "Heavy Hitters",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
-      "id": "oscilio_forked",
+      "id": "oscilio-forked",
       "hero": "Oscilio, Forked Continuum",
-      "heroClass": "Elemental Wizard",
+      "heroClass": "Lightning Wizard",
       "weapon": "Volzar, Meteor Storm",
       "points": 35,
       "multiplier": "0.75x",
       "debutSet": "2026 Release",
-      "recentHighlight": "Alternate Lightning Wizard incarnation"
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
-      "id": "kayo_cheat",
+      "id": "kayo-underhanded",
       "hero": "Kayo, Underhanded Cheat",
-      "heroClass": "Reviled Brute",
+      "heroClass": "Brute",
       "weapon": "Savage Claw",
       "points": 33,
-      "multiplier": "1.0x",
-      "debutSet": "Super Slam (Sep 2025)",
-      "recentHighlight": "Reviled Brute from Super Slam"
+      "multiplier": "0.75x",
+      "debutSet": "Super Slam",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
-      "id": "zyggy",
+      "id": "zyggy-starlight",
       "hero": "Zyggy Starlight",
-      "heroClass": "Elemental Illusionist",
+      "heroClass": "Lightning Wizard",
       "weapon": "Aphrodias",
       "points": 29,
       "multiplier": "0.75x",
       "debutSet": "2026 Release",
-      "recentHighlight": "Lightning Illusionist"
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
       "id": "olympia",
       "hero": "Olympia, Prized Fighter",
       "heroClass": "Warrior",
       "weapon": "Golden Grail",
-      "points": 24,
-      "multiplier": "1.5x",
-      "debutSet": "Heavy Hitters (Feb 2024)",
-      "recentHighlight": "Gold-wager Warrior from Heavy Hitters"
+      "points": 27,
+      "multiplier": "1.0x",
+      "debutSet": "Heavy Hitters",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
-      "id": "aurora_legacy",
+      "id": "aurora-legacy",
       "hero": "Aurora, Legacy of Tempest",
-      "heroClass": "Elemental Runeblade",
+      "heroClass": "Lightning Runeblade",
       "weapon": "Scorpio, Comet Tail",
-      "points": 18,
+      "points": 20,
       "multiplier": "0.75x",
       "debutSet": "2026 Release",
-      "recentHighlight": "Alternate Lightning Runeblade incarnation"
+      "recentHighlight": "Official snippet: 0.75x, 20 pts"
     },
     {
-      "id": "mortimer",
+      "id": "dr-mortimer",
       "hero": "Dr. Mortimer, Blight of the Pits",
-      "heroClass": "Alchemist / Necromancer",
+      "heroClass": "Necromancer",
       "weapon": "Humour Plunge",
-      "points": 14,
+      "points": 15,
       "multiplier": "0.75x",
       "debutSet": "2026 Release",
-      "recentHighlight": "2026 newcomer"
+      "recentHighlight": "Official snippet: 0.75x, 15 pts"
     },
     {
       "id": "hala",
       "hero": "Hala, Bladesaint of the Vow",
       "heroClass": "Warrior",
       "weapon": "Zenith Blade",
-      "points": 12,
+      "points": 11,
       "multiplier": "0.75x",
       "debutSet": "2026 Release",
-      "recentHighlight": "2026 Warrior release"
+      "recentHighlight": "Official snippet: 0.75x, 11 pts"
     },
     {
-      "id": "viserai_forsaken",
+      "id": "viserai-forsaken",
       "hero": "Viserai, the Forsaken",
       "heroClass": "Runeblade",
       "weapon": "Seven Sin Nebula",
       "points": 10,
       "multiplier": "0.75x",
       "debutSet": "2026 Release",
-      "recentHighlight": "Alternate Runeblade incarnation"
+      "recentHighlight": "Official snippet: 0.75x, 10 pts"
     },
     {
       "id": "tuffnut",
       "hero": "Tuffnut, Bumbling Hulkster",
-      "heroClass": "Revered Brute",
+      "heroClass": "Brute",
       "weapon": "Rok",
-      "points": 8,
-      "multiplier": "1.0x",
-      "debutSet": "Super Slam (Sep 2025)",
-      "recentHighlight": "Revered Brute from Super Slam"
+      "points": 9,
+      "multiplier": "0.75x",
+      "debutSet": "Super Slam",
+      "recentHighlight": "Tracker standings (verify multiplier on fabtcg.com)"
     },
     {
-      "id": "lyath",
+      "id": "lyath-goldmane",
       "hero": "Lyath Goldmane, Vile Savant",
-      "heroClass": "Reviled Guardian",
+      "heroClass": "Guardian",
       "weapon": "Lionclaw Maul",
-      "points": 6,
+      "points": 2,
       "multiplier": "1.0x",
-      "debutSet": "Super Slam (Sep 2025)",
-      "recentHighlight": "Reviled Guardian from Super Slam"
+      "debutSet": "Super Slam",
+      "recentHighlight": "Official snippet: 1.0x, 2 pts"
     },
     {
       "id": "malice",
       "hero": "Malice, Domina of the Dead",
       "heroClass": "Shadow Necromancer",
       "weapon": "Vox Necropolis",
-      "points": 4,
+      "points": 0,
       "multiplier": "0.75x",
       "debutSet": "2026 Release",
-      "recentHighlight": "Shadow Necromancer"
+      "recentHighlight": "Official snippet: 0.75x; 0 pts in tracker"
     }
   ]
 }
