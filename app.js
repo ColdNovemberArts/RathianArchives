@@ -225,7 +225,7 @@ const historicalAnnouncements = [
 // ============================================================================
 // 2. LIVING LEGEND DATA STORE (SINGLE SOURCE OF TRUTH: ./data/living-legend-heroes.json)
 // ============================================================================
-const HERO_DATA_URL = "./data/living-legend-heroes.json";
+const HERO_DATA_URL = "/data/living-legend-heroes.json";
 
 let livingLegendHeroes = [];
 let activeClassicConstructedHeroes = [];
