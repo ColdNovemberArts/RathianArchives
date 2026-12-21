@@ -949,27 +949,3 @@ function loadLivingLegendData() {
     renderLLFeed();
     renderActiveFeed();
 }
-
-
-// Event Listeners
-searchInput.addEventListener('input', renderFeed);
-formatFilter.addEventListener('change', renderFeed);
-statusFilter.addEventListener('change', renderFeed);
-targetDate.addEventListener('change', renderFeed);
-startDate.addEventListener('change', renderFeed);
-endDate.addEventListener('change', renderFeed);
-
-llSearchInput.addEventListener('input', renderLLFeed);
-llFormatFilter.addEventListener('change', renderLLFeed);
-llSortOrder.addEventListener('change', renderLLFeed);
-llAsOfDate.addEventListener('change', renderLLFeed);
-
-activeSearchInput.addEventListener('input', renderActiveFeed);
-activeTierFilter.addEventListener('change', renderActiveFeed);
-activeMultiplierFilter.addEventListener('change', renderActiveFeed);
-activeSortOrder.addEventListener('change', renderActiveFeed);
-
-// Initialize
-populateDatePresets();
-renderFeed();
-loadLivingLegendData();
