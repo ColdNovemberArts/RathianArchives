@@ -1,10 +1,11 @@
 // scripts/sync-ll.js
-// Usage (works from ANY terminal folder):
+// Usage:
 //   node "C:\Users\James\OneDrive\Documents\FaB-Ban-Tracker\scripts\sync-ll.js" --dry-run
 //   node "C:\Users\James\OneDrive\Documents\FaB-Ban-Tracker\scripts\sync-ll.js"
 
 const fs = require("fs");
 const path = require("path");
+const vm = require("vm");
 
 const SITE_ROOT = "C:\\Users\\James\\OneDrive\\Documents\\FaB-Ban-Tracker";
 
@@ -12,28 +13,28 @@ const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const inputArg = args.find((a) => !a.startsWith("--"));
 
-// Default to leaderboard.txt inside your FaB-Ban-Tracker root folder
 const inputFile = inputArg
     ? path.resolve(inputArg)
     : path.join(SITE_ROOT, "leaderboard.txt");
 
-const jsonPath = path.join(SITE_ROOT, "data", "living-legend-heroes.json");
+const dataJsPath = path.join(SITE_ROOT, "data", "living-legend-data.js");
 
 if (!fs.existsSync(inputFile)) {
     console.error(`Input file not found: ${inputFile}`);
     process.exit(1);
 }
-
-if (!fs.existsSync(jsonPath)) {
-    console.error(`JSON file not found: ${jsonPath}`);
+if (!fs.existsSync(dataJsPath)) {
+    console.error(`Data file not found: ${dataJsPath}`);
     process.exit(1);
 }
 
-const rawText = fs.readFileSync(inputFile, "utf8");
-const data = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+// Safely evaluate living-legend-data.js in a sandbox
+const sandbox = { window: {} };
+vm.runInNewContext(fs.readFileSync(dataJsPath, "utf8"), sandbox);
+const data = sandbox.window.LIVING_LEGEND_DATA;
 
-if (!Array.isArray(data.activeClassicConstructed)) {
-    console.error("Invalid JSON: missing activeClassicConstructed array.");
+if (!data || !Array.isArray(data.activeClassicConstructed)) {
+    console.error("Invalid data/living-legend-data.js structure.");
     process.exit(1);
 }
 
@@ -48,7 +49,8 @@ const heroMap = new Map(
     data.activeClassicConstructed.map((h) => [normalize(h.hero), h])
 );
 
-const lines = rawText
+const lines = fs
+    .readFileSync(inputFile, "utf8")
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter(Boolean);
@@ -84,9 +86,7 @@ for (const line of lines) {
 
     if (!namePart) continue;
 
-    const key = normalize(namePart);
-    const existing = heroMap.get(key);
-
+    const existing = heroMap.get(normalize(namePart));
     if (!existing) {
         unmatched.push({ name: namePart, points, multiplier });
         continue;
@@ -117,7 +117,7 @@ console.log(
     `\nSummary: ${updated} updated, ${unchanged} unchanged, ${unmatched.length} unmatched.`
 );
 if (unmatched.length > 0) {
-    console.log("Unmatched rows (add manually or check spelling):");
+    console.log("Unmatched rows:");
     for (const row of unmatched) {
         console.log(
             `  - ${row.name} (${row.points} pts${row.multiplier ? `, ${row.multiplier}` : ""})`
@@ -128,6 +128,7 @@ if (unmatched.length > 0) {
 if (dryRun) {
     console.log("\nDry run complete — no changes written.");
 } else {
-    fs.writeFileSync(jsonPath, JSON.stringify(data, null, 2) + "\n", "utf8");
-    console.log(`\nWrote updated standings to ${jsonPath}`);
+    const output = `// Auto-updated by scripts/sync-ll.js\nwindow.LIVING_LEGEND_DATA = ${JSON.stringify(data, null, 2)};\n`;
+    fs.writeFileSync(dataJsPath, output, "utf8");
+    console.log(`\nWrote updated standings to ${dataJsPath}`);
 }

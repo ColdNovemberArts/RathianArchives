@@ -225,7 +225,7 @@ const historicalAnnouncements = [
 // ============================================================================
 // 2. LIVING LEGEND DATA STORE (SINGLE SOURCE OF TRUTH: ./data/living-legend-heroes.json)
 // ============================================================================
-const HERO_DATA_URL = "./data/living-legend-heroes.json";
+const HERO_DATA_URL = "https://github.com/ColdNovemberArts/RathianArchives/blob/main/Data/living-legend-heroes.json";
 
 let livingLegendHeroes = [];
 let activeClassicConstructedHeroes = [];
@@ -929,40 +929,29 @@ function toggleCardExpand(cardElement) {
 // ============================================================================
 // 7. ASYNC JSON DATA LOADER & INITIALIZATION
 // ============================================================================
-async function loadLivingLegendData() {
-    heroDataError = "";
-    heroDataSourceStatus = "Loading...";
-    llStatsBar.innerHTML = `<span>Loading Living Legend standings from <strong>./data/living-legend-heroes.json</strong>...</span>`;
-    activeStatsBar.innerHTML = `<span>Loading Active CC leaderboard from <strong>./data/living-legend-heroes.json</strong>...</span>`;
-
-    try {
-        const response = await fetch(`${HERO_DATA_URL}?v=${Date.now()}`);
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-        }
-
-        const data = await response.json();
-        if (!Array.isArray(data.ascendedHeroes) || !Array.isArray(data.activeClassicConstructed)) {
-            throw new Error("Invalid JSON schema: expected ascendedHeroes and activeClassicConstructed arrays");
-        }
-
-        livingLegendHeroes = data.ascendedHeroes;
-        activeClassicConstructedHeroes = data.activeClassicConstructed;
-        heroDataLastUpdated = data.lastUpdated || "Unknown";
-        heroDataSourceStatus = "JSON Loaded";
-        heroDataError = "";
-    } catch (err) {
+// ============================================================================
+// 7. DATA LOADER (Reads window.LIVING_LEGEND_DATA from ./data/living-legend-data.js)
+// ============================================================================
+function loadLivingLegendData() {
+    const data = window.LIVING_LEGEND_DATA;
+    if (!data || !Array.isArray(data.ascendedHeroes) || !Array.isArray(data.activeClassicConstructed)) {
         livingLegendHeroes = [];
         activeClassicConstructedHeroes = [];
         heroDataLastUpdated = "Unavailable";
         heroDataSourceStatus = "Error";
-        heroDataError = err && err.message ? err.message : "Network or parse failure";
-        console.error("Failed to load ./data/living-legend-heroes.json:", err);
+        heroDataError = "Missing or invalid data/living-legend-data.js";
+    } else {
+        livingLegendHeroes = data.ascendedHeroes;
+        activeClassicConstructedHeroes = data.activeClassicConstructed;
+        heroDataLastUpdated = data.lastUpdated || "Unknown";
+        heroDataSourceStatus = "Loaded";
+        heroDataError = "";
     }
 
     renderLLFeed();
     renderActiveFeed();
 }
+
 
 // Event Listeners
 searchInput.addEventListener('input', renderFeed);
