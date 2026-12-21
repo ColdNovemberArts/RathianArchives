@@ -225,7 +225,7 @@ const historicalAnnouncements = [
 // ============================================================================
 // 2. LIVING LEGEND DATA STORE (SINGLE SOURCE OF TRUTH: ./data/living-legend-heroes.json)
 // ============================================================================
-const HERO_DATA_URL = "https://github.com/ColdNovemberArts/RathianArchives/blob/main/Data/living-legend-heroes.json";
+const HERO_DATA_URL = "./data/living-legend-heroes.json";
 
 let livingLegendHeroes = [];
 let activeClassicConstructedHeroes = [];
@@ -926,9 +926,7 @@ function toggleCardExpand(cardElement) {
     }
 }
 
-// ============================================================================
-// 7. ASYNC JSON DATA LOADER & INITIALIZATION
-// ============================================================================
+
 // ============================================================================
 // 7. DATA LOADER (Reads window.LIVING_LEGEND_DATA from ./data/living-legend-data.js)
 // ============================================================================
