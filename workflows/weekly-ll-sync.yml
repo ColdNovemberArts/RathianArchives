@@ -1,0 +1,29 @@
+name: Weekly Living Legend Sync
+
+on:
+  schedule:
+    - cron: "0 18 * * 1" # Mondays at 18:00 UTC (10:00 AM PST / 11:00 AM PDT)
+  workflow_dispatch:     # Adds a manual "Run workflow" button in GitHub Actions
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run zero-dependency Living Legend sync
+        run: node scripts/sync-ll.js
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/living-legend-data.js
+          git diff --staged --quiet || (git commit -m "Weekly LL points update" && git push)
