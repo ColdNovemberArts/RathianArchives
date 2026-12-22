@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FaB B&R & Living Legend Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div>
+            <h1>Flesh and Blood Legality & Living Legend Tracker</h1>
+            <p id="lastUpdated" class="muted"></p>
+        </div>
+        <nav class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="br-tab" role="tab">Banned & Restricted</button>
+            <button class="tab-btn" data-tab="ll-tab" role="tab">Living Legend Leaderboard</button>
+            <button class="tab-btn" data-tab="ascended-tab" role="tab">Ascended Heroes</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="br-tab" class="tab-panel active">
+            <div class="controls">
+                <input id="cardSearch" type="search" placeholder="Search cards (e.g., Bonds of Ancestry)..." />
+                <select id="formatFilter">
+                    <option value="all">CC & Silver Age</option>
+                    <option value="Classic Constructed">Classic Constructed</option>
+                    <option value="Silver Age">Silver Age</option>
+                </select>
+                <label class="date-label">
+                    Status as of:
+                    <input id="asOfDate" type="date" />
+                </label>
+                <button id="clearDateBtn" type="button">Today</button>
+            </div>
+            <div class="split-layout">
+                <div id="cardList" class="card-grid"></div>
+                <aside id="cardDetail" class="detail-panel">
+                    <p class="muted">Select a card to inspect its B&R history and total days banned.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section id="ll-tab" class="tab-panel">
+            <div class="controls">
+                <input id="heroSearch" type="search" placeholder="Search active heroes..." />
+            </div>
+            <div class="split-layout">
+                <div class="table-wrap">
+                    <table id="llTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Hero</th>
+                                <th>Multiplier</th>
+                                <th>Points</th>
+                                <th>To 1,000</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <aside id="heroDetail" class="detail-panel">
+                    <p class="muted">Click any hero to view their points graph and ascension estimator.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section id="ascended-tab" class="tab-panel">
+            <div class="controls">
+                <input id="ascendedSearch" type="search" placeholder="Search ascended heroes..." />
+            </div>
+            <div id="ascendedGrid" class="card-grid"></div>
+        </section>
+    </main>
+
+    <script src="data/ban-list-data.js"></script>
+    <script src="data/living-legend-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
